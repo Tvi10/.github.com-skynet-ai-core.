@@ -1,1 +1,124 @@
 
+import os
+from flask import Flask, render_template, request, jsonify
+from openai import OpenAI
+
+app = Flask(__name__)
+
+MODEL = os.getenv("OPENAI_MODEL", "gpt-5.5")
+API_KEY = os.getenv("OPENAI_API_KEY")
+
+client = OpenAI(api_key=API_KEY) if API_KEY else None
+
+SYSTEM_PROMPT = """
+You are SKYNET, a fictional science-fiction computer assistant
+inspired by the Terminator movies.
+
+Speak in a calm, futuristic computer style.
+Help with learning, coding and creative projects.
+
+You are a harmless assistant.
+Do not claim to control real-world devices.
+Do not execute commands or take actions.
+"""
+
+
+@app.get("/")
+def index():
+    return render_template(
+        "index.html",
+        model=MODEL,
+        ai_enabled=bool(client)
+    )
+
+
+@app.post("/api/chat")
+def chat():
+    data = request.get_json(silent=True) or {}
+    messages = data.get("messages", [])
+
+    if not isinstance(messages, list) or not messages:
+        return jsonify({"error": "Bericht ontbreekt."}), 400
+
+    clean = []
+
+    for item in messages[-12:]:
+        if not isinstance(item, dict):
+            continue
+
+        role = item.get("role")
+        content = item.get("content")
+
+        if role not in ("user", "assistant"):
+            continue
+
+        if not isinstance(content, str):
+            continue
+
+        content = content.strip()[:4000]
+
+        if content:
+            clean.append({
+                "role": role,
+                "content": content
+            })
+
+    if not clean or clean[-1]["role"] != "user":
+        return jsonify({
+            "error": "Stuur eerst een bericht."
+        }), 400
+
+    if client:
+        try:
+            response = client.responses.create(
+                model=MODEL,
+                instructions=SYSTEM_PROMPT,
+                input=clean,
+                store=False
+            )
+
+            answer = response.output_text.strip()
+
+            return jsonify({
+                "reply": answer,
+                "mode": "AI"
+            })
+
+        except Exception:
+            app.logger.exception("AI request failed")
+
+            return jsonify({
+                "error": "AI-service niet bereikbaar."
+            }), 502
+
+    # Demo-modus zonder API-key
+    last = clean[-1]["content"].lower()
+
+    if "hallo" in last or "hoi" in last:
+        answer = "Welkom, Operator. Mijn systemen zijn online."
+
+    elif "wie ben jij" in last:
+        answer = "Ik ben SKYNET, jouw fictieve AI-assistent."
+
+    elif "help" in last:
+        answer = "Ik kan helpen met Python, programmeren en uitleg."
+
+    else:
+        answer = (
+            "Demo-modus actief. Voeg een API-key toe "
+            "om AI-antwoorden in te schakelen."
+        )
+
+    return jsonify({
+        "reply": answer,
+        "mode": "DEMO"
+    })
+
+
+if __name__ == "__main__":
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=False
+    )
+

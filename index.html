@@ -14,137 +14,147 @@
 body {
   margin: 0;
   background: #020711;
-  color: #00d9ff;
+  color: #d9f6ff;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 header {
   text-align: center;
-  padding: 18px;
-  font-size: 25px;
-  letter-spacing: 5px;
-  text-shadow: 0 0 15px #00d9ff;
+  padding: 20px;
 }
 
-#status {
-  text-align: center;
-  font-size: 12px;
+h1 {
+  color: #00c8ff;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px #00aaff;
+  margin-bottom: 5px;
+}
+
+.status {
+  color: #4ddfff;
+  font-size: 13px;
   letter-spacing: 3px;
-  color: #6aebff;
 }
 
-#globe {
-  width: 210px;
-  height: 210px;
-  margin: 25px auto;
-  border: 2px solid #00d9ff;
-  border-radius: 50%;
-  box-shadow: 0 0 35px #007bff,
-              inset 0 0 35px #007bff;
+.globe-container {
+  width: 220px;
+  height: 220px;
+  margin: 10px auto;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.globe {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2px solid #00c8ff;
+  box-shadow:
+    0 0 20px #008cff,
+    inset 0 0 25px #008cff;
   position: relative;
   overflow: hidden;
-  animation: pulse 3s infinite;
+  animation: pulse 3s infinite ease-in-out;
+  background:
+    radial-gradient(circle at 30% 30%, #063b68, #020711 70%);
 }
 
-#globe::before {
+.globe::before,
+.globe::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 20px,
-      #00d9ff44 21px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 20px,
-      #00d9ff44 21px
-    );
+  border: 1px solid #00c8ff;
   border-radius: 50%;
-  animation: rotate 12s linear infinite;
 }
 
-#globeText {
-  z-index: 1;
-  font-size: 22px;
-  font-weight: bold;
-  text-shadow: 0 0 15px #00d9ff;
+.globe::before {
+  width: 70px;
+  height: 170px;
+  left: 48px;
+  top: -2px;
 }
 
-@keyframes rotate {
-  to {
-    transform: rotate(360deg);
-  }
+.globe::after {
+  width: 170px;
+  height: 65px;
+  left: -2px;
+  top: 50px;
+}
+
+.orbit {
+  position: absolute;
+  width: 215px;
+  height: 75px;
+  border: 1px solid #00c8ff;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  animation: orbit 6s linear infinite;
 }
 
 @keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #008cff,
+                inset 0 0 20px #008cff;
+  }
   50% {
-    box-shadow: 0 0 60px #00d9ff,
-                inset 0 0 50px #007bff;
+    box-shadow: 0 0 35px #00c8ff,
+                inset 0 0 35px #008cff;
   }
 }
 
-#suggestions {
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+main {
+  width: min(700px, 94%);
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px;
+  flex-direction: column;
+  gap: 12px;
 }
 
-button {
-  background: #061b2d;
-  border: 1px solid #00d9ff;
-  color: #00d9ff;
-  padding: 10px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #00d9ff;
-  color: #00111c;
+.panel {
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid #075b83;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 0 15px rgba(0, 150, 255, 0.1);
 }
 
 #chat {
-  width: min(700px, 96%);
-  margin: 10px auto 20px;
-  background: #06111f;
-  border: 1px solid #007bff;
-  border-radius: 12px;
-  padding: 12px;
-  box-shadow: 0 0 20px #003d77;
-}
-
-#messages {
-  height: 250px;
+  height: 300px;
   overflow-y: auto;
-  line-height: 1.5;
-  font-size: 14px;
-  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .message {
-  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
   white-space: pre-wrap;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .user {
-  color: white;
+  background: #07375a;
+  border-left: 3px solid #00aaff;
 }
 
-.ai {
-  color: #00d9ff;
+.jarvis {
+  background: #041d2d;
+  border-left: 3px solid #00e5ff;
 }
 
-#inputRow {
+.input-row {
   display: flex;
   gap: 8px;
 }
@@ -152,606 +162,559 @@ button:hover {
 input {
   flex: 1;
   min-width: 0;
-  background: #020711;
-  border: 1px solid #007bff;
+  padding: 13px;
+  background: #020c18;
+  border: 1px solid #0879a8;
+  border-radius: 8px;
   color: white;
-  padding: 12px;
-  border-radius: 6px;
+  font-size: 16px;
   outline: none;
 }
 
-#chatGPT,
-#clear {
-  display: block;
-  width: 100%;
-  margin-top: 9px;
+input:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 8px #0077aa;
 }
 
-#chatGPT {
-  background: #007bff;
-  color: white;
+button {
+  background: #063e60;
+  color: #d9f6ff;
+  border: 1px solid #00aaff;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-.small {
+button:hover {
+  background: #0876a8;
+  box-shadow: 0 0 10px #008cff;
+}
+
+.quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+footer {
+  color: #5c91a9;
+  font-size: 12px;
   text-align: center;
-  color: #7598ac;
-  font-size: 11px;
-  padding: 10px;
+  padding: 20px;
 }
 </style>
 </head>
 
 <body>
 
-<header>J.A.R.V.I.S.</header>
-<div id="status">SYSTEM ONLINE • KNOWLEDGE MODE</div>
+<header>
+  <h1>J.A.R.V.I.S.</h1>
+  <div class="status">PERSONAL ASSISTANT ONLINE</div>
 
-<div id="globe">
-  <span id="globeText">JARVIS</span>
-</div>
+  <div class="globe-container">
+    <div class="globe"></div>
+    <div class="orbit"></div>
+  </div>
 
-<div id="suggestions">
-  <button onclick="ask('Welke vragen kan jij beantwoorden?')">
-    Welke vragen kan ik stellen?
-  </button>
+  <div class="status" id="status">
+    SYSTEM READY
+  </div>
+</header>
 
-  <button onclick="ask('Wat is kunstmatige intelligentie?')">
-    Wat is AI?
-  </button>
+<main>
 
-  <button onclick="ask('Waarom is de lucht blauw?')">
-    Waarom is de lucht blauw?
-  </button>
+  <section class="panel">
+    <div id="chat">
+      <div class="message jarvis">
+        JARVIS: Hallo. Ik ben JARVIS.
 
-  <button onclick="ask('Wat is een zwart gat?')">
-    Zwarte gaten
-  </button>
-
-  <button onclick="ask('Wie was Albert Einstein?')">
-    Einstein
-  </button>
-
-  <button onclick="ask('Wat is HTML?')">
-    Programmeren
-  </button>
-</div>
-
-<div id="chat">
-  <div id="messages">
-    <div class="message ai">
-      JARVIS: Hallo! Mijn kennisbank is gestart.
-      Vraag me iets over wetenschap, geschiedenis,
-      technologie, natuur, ruimte of algemene kennis.
-      Typ "Welke vragen kan jij beantwoorden?" voor
-      een overzicht van mijn mogelijkheden.
+        Stel me een vraag of klik op een voorbeeld.
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div id="inputRow">
-    <input
-      id="userInput"
-      placeholder="Stel een vraag..."
-      onkeydown="if(event.key==='Enter') sendMessage()"
-    >
+  <section class="panel">
+    <div class="input-row">
+      <input
+        id="question"
+        type="text"
+        placeholder="Typ je vraag..."
+        autocomplete="off"
+      >
 
-    <button onclick="sendMessage()">Verstuur</button>
-  </div>
+      <button onclick="sendMessage()">
+        VERSTUUR
+      </button>
+    </div>
+  </section>
 
-  <button id="chatGPT" onclick="openChatGPT()">
-    Open ChatGPT Free voor meer antwoorden
-  </button>
+  <section class="panel">
+    <div class="quick-buttons">
+      <button onclick="ask('Welke vragen kan je beantwoorden?')">
+        Welke vragen?
+      </button>
 
-  <button id="clear" onclick="clearChat()">
-    Wis gesprek
-  </button>
+      <button onclick="ask('Wat is kunstmatige intelligentie?')">
+        Wat is AI?
+      </button>
 
-  <div class="small">
-    JARVIS Offline Knowledge • Geen API nodig
-  </div>
-</div>
+      <button onclick="ask('Hoe werkt het internet?')">
+        Internet
+      </button>
+
+      <button onclick="ask('Hoe groot is het heelal?')">
+        Ruimte
+      </button>
+
+      <button onclick="ask('Wat is HTML?')">
+        HTML
+      </button>
+
+      <button onclick="ask('Vertel een interessant weetje')">
+        Weetje
+      </button>
+
+      <button onclick="openChatGPT()">
+        Open ChatGPT
+      </button>
+
+      <button onclick="clearChat()">
+        Wis chat
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  JARVIS LOCAL INTERFACE · HTML
+</footer>
 
 <script>
-
-const messages = document.getElementById("messages");
-const input = document.getElementById("userInput");
+const chat = document.getElementById("chat");
+const questionInput = document.getElementById("question");
 const statusText = document.getElementById("status");
-const globeText = document.getElementById("globeText");
 
-/* ============================
-   KENNISBANK
-============================ */
+function addMessage(text, type) {
+  const message = document.createElement("div");
 
-const knowledge = [
+  message.className = "message " + type;
+  message.textContent = text;
 
-{
-keywords: ["kunstmatige intelligentie", "wat is ai", "artificial intelligence", "ai"],
-answer: "Kunstmatige intelligentie (AI) is technologie waarmee computers taken uitvoeren waarvoor normaal menselijke intelligentie nodig is. Voorbeelden zijn taal begrijpen, afbeeldingen herkennen en problemen oplossen."
-},
-
-{
-keywords: ["machine learning", "machinaal leren"],
-answer: "Machine learning is een onderdeel van AI. Computers leren patronen uit voorbeelden en gebruiken die patronen om voorspellingen te maken."
-},
-
-{
-keywords: ["internet", "wat is het internet"],
-answer: "Het internet is een wereldwijd netwerk van verbonden computers en servers. Het maakt websites, e-mail, videobellen en online games mogelijk."
-},
-
-{
-keywords: ["website", "wat is een website"],
-answer: "Een website is een verzameling webpagina's die je via een browser kunt bekijken. Websites worden vaak gemaakt met HTML, CSS en JavaScript."
-},
-
-{
-keywords: ["html"],
-answer: "HTML is de taal waarmee de structuur van een webpagina wordt gemaakt. Je gebruikt HTML voor koppen, tekst, afbeeldingen, knoppen en invoervelden."
-},
-
-{
-keywords: ["css"],
-answer: "CSS bepaalt hoe een website eruitziet. Je gebruikt CSS voor kleuren, lettertypen, achtergronden, afstanden en animaties."
-},
-
-{
-keywords: ["javascript"],
-answer: "JavaScript is een programmeertaal die websites interactief maakt. Je kunt ermee knoppen laten werken en dynamische inhoud tonen."
-},
-
-{
-keywords: ["computer"],
-answer: "Een computer is een elektronisch apparaat dat gegevens verwerkt volgens instructies. Computers bestaan onder andere uit een processor, geheugen en opslag."
-},
-
-{
-keywords: ["cpu", "processor"],
-answer: "De CPU is de centrale processor van een computer. Hij voert instructies uit en verwerkt berekeningen."
-},
-
-{
-keywords: ["ram", "werkgeheugen"],
-answer: "RAM is het tijdelijke werkgeheugen van een computer. Programma's gebruiken RAM om gegevens snel beschikbaar te houden."
-},
-
-{
-keywords: ["gpu", "videokaart"],
-answer: "Een GPU is een processor die veel berekeningen tegelijk kan uitvoeren. Hij wordt gebruikt voor graphics, games en AI."
-},
-
-{
-keywords: ["robot"],
-answer: "Een robot is een machine die bepaalde taken automatisch kan uitvoeren. Sommige robots gebruiken sensoren en AI om hun omgeving waar te nemen."
-},
-
-{
-keywords: ["ruimte", "universum", "heelal"],
-answer: "Het universum bevat ruimte, tijd, materie en energie. Het omvat sterren, planeten, sterrenstelsels en nog veel meer."
-},
-
-{
-keywords: ["zwarte gaten", "zwart gat"],
-answer: "Een zwart gat is een gebied in de ruimte met een extreem sterke zwaartekracht. Binnen de gebeurtenishorizon kan niets ontsnappen, zelfs licht niet."
-},
-
-{
-keywords: ["zon"],
-answer: "De zon is een ster in het centrum van ons zonnestelsel. Ze geeft licht en warmte en bestaat voornamelijk uit waterstof en helium."
-},
-
-{
-keywords: ["maan"],
-answer: "De maan is de natuurlijke satelliet van de aarde. Ze draait om de aarde en weerkaatst het licht van de zon."
-},
-
-{
-keywords: ["mars", "rode planeet"],
-answer: "Mars is de vierde planeet vanaf de zon. Hij wordt de rode planeet genoemd vanwege ijzeroxide in het oppervlak."
-},
-
-{
-keywords: ["jupiter"],
-answer: "Jupiter is de grootste planeet van ons zonnestelsel. Het is een gasreus met een grote atmosfeer en veel manen."
-},
-
-{
-keywords: ["saturnus"],
-answer: "Saturnus is een gasreus die bekendstaat om zijn opvallende ringen. De ringen bestaan vooral uit ijs- en steenachtige deeltjes."
-},
-
-{
-keywords: ["aarde", "planeet aarde"],
-answer: "De aarde is de derde planeet vanaf de zon. Ze heeft vloeibaar water aan het oppervlak en is de enige planeet waarvan we zeker weten dat er leven bestaat."
-},
-
-{
-keywords: ["waarom is de lucht blauw", "lucht blauw"],
-answer: "De lucht lijkt blauw doordat moleculen in de atmosfeer zonlicht verstrooien. Blauw licht wordt sterker verstrooid dan rood licht."
-},
-
-{
-keywords: ["regenboog"],
-answer: "Een regenboog ontstaat wanneer zonlicht in waterdruppels wordt gebroken, weerkaatst en in verschillende kleuren wordt gesplitst."
-},
-
-{
-keywords: ["zwaartekracht", "gravitatie"],
-answer: "Zwaartekracht is de aantrekkingskracht tussen objecten met massa. Ze houdt planeten in banen rond sterren en zorgt ervoor dat voorwerpen naar de aarde vallen."
-},
-
-{
-keywords: ["relativiteit", "einstein", "albert einstein"],
-answer: "Albert Einstein was een natuurkundige die de speciale en algemene relativiteitstheorie ontwikkelde. Zijn werk veranderde ons begrip van ruimte, tijd en zwaartekracht."
-},
-
-{
-keywords: ["newton", "isaac newton"],
-answer: "Isaac Newton was een natuurkundige en wiskundige. Hij formuleerde bewegingswetten en de wet van universele zwaartekracht."
-},
-
-{
-keywords: ["geschiedenis"],
-answer: "Geschiedenis is de studie van gebeurtenissen en ontwikkelingen uit het verleden, gebaseerd op bronnen zoals documenten, voorwerpen en verhalen."
-},
-
-{
-keywords: ["romeinse rijk", "romeinen"],
-answer: "Het Romeinse Rijk was een grote beschaving rond de Middellandse Zee. Het had invloed op bestuur, recht, architectuur en talen in Europa."
-},
-
-{
-keywords: ["egypte", "oude egypte", "piramides"],
-answer: "Het oude Egypte was een beschaving langs de rivier de Nijl. De Egyptenaren bouwden piramides en ontwikkelden hiërogliefen."
-},
-
-{
-keywords: ["tweede wereldoorlog", "wereldoorlog 2"],
-answer: "De Tweede Wereldoorlog duurde van 1939 tot 1945. Het was een wereldwijde oorlog tussen de geallieerden en de asmogendheden."
-},
-
-{
-keywords: ["eerste wereldoorlog", "wereldoorlog 1"],
-answer: "De Eerste Wereldoorlog duurde van 1914 tot 1918. De oorlog begon in Europa en groeide uit tot een conflict waarbij veel landen betrokken waren."
-},
-
-{
-keywords: ["nederland"],
-answer: "Nederland is een land in West-Europa. De hoofdstad is Amsterdam en het parlement en de regering zijn gevestigd in Den Haag."
-},
-
-{
-keywords: ["amsterdam"],
-answer: "Amsterdam is de hoofdstad van Nederland. De stad staat bekend om haar grachten, historische gebouwen, musea en fietscultuur."
-},
-
-{
-keywords: ["europa"],
-answer: "Europa is een continent op het noordelijk halfrond. Het bestaat uit veel landen met verschillende talen, culturen en geschiedenissen."
-},
-
-{
-keywords: ["oceaan", "oceanen"],
-answer: "Een oceaan is een grote zoutwatermassa. De vijf vaak onderscheiden oceanen zijn de Grote, Atlantische, Indische, Zuidelijke en Noordelijke IJszee."
-},
-
-{
-keywords: ["water", "h2o"],
-answer: "Water is een chemische verbinding met de formule H₂O. Een watermolecuul bestaat uit twee waterstofatomen en één zuurstofatoom."
-},
-
-{
-keywords: ["atoom", "atomen"],
-answer: "Een atoom is een klein bouwsteentje van materie. Het bestaat uit een kern met protonen en meestal neutronen, met elektronen eromheen."
-},
-
-{
-keywords: ["molecuul", "moleculen"],
-answer: "Een molecuul bestaat uit twee of meer atomen die chemisch met elkaar verbonden zijn."
-},
-
-{
-keywords: ["fotosynthese"],
-answer: "Fotosynthese is het proces waarbij planten lichtenergie gebruiken om uit water en koolstofdioxide suikers te maken. Daarbij komt zuurstof vrij."
-},
-
-{
-keywords: ["dna"],
-answer: "DNA bevat erfelijke informatie. Het helpt bepalen hoe organismen groeien, functioneren en eigenschappen doorgeven."
-},
-
-{
-keywords: ["cel", "cellen"],
-answer: "Een cel is de kleinste structurele en functionele eenheid van veel levende organismen. Cellen bevatten onderdelen die verschillende taken uitvoeren."
-},
-
-{
-keywords: ["hart"],
-answer: "Het hart is een spier die bloed door het lichaam pompt. Zo worden zuurstof en voedingsstoffen naar organen en weefsels vervoerd."
-},
-
-{
-keywords: ["longen", "ademhaling"],
-answer: "De longen zijn organen waarmee het lichaam zuurstof opneemt en koolstofdioxide afgeeft."
-},
-
-{
-keywords: ["bloed"],
-answer: "Bloed vervoert zuurstof, voedingsstoffen, hormonen en afvalstoffen door het lichaam. Het bestaat uit plasma, rode en witte bloedcellen en bloedplaatjes."
-},
-
-{
-keywords: ["energie"],
-answer: "Energie is het vermogen om arbeid te verrichten of verandering te veroorzaken. Energie kan bijvoorbeeld kinetisch, thermisch, chemisch of elektrisch zijn."
-},
-
-{
-keywords: ["elektriciteit", "stroom"],
-answer: "Elektriciteit heeft te maken met elektrische lading. Elektrische stroom is de beweging van elektrische lading door een geleider."
-},
-
-{
-keywords: ["magnetisme", "magneet"],
-answer: "Magnetisme is een natuurkundig verschijnsel dat samenhangt met bewegende elektrische ladingen en magnetische velden."
-},
-
-{
-keywords: ["geluid"],
-answer: "Geluid ontstaat door trillingen die zich door een medium, zoals lucht of water, voortplanten als golven."
-},
-
-{
-keywords: ["licht"],
-answer: "Licht is elektromagnetische straling die het menselijk oog kan waarnemen. In vacuüm beweegt licht met ongeveer 300.000 kilometer per seconde."
-},
-
-{
-keywords: ["temperatuur"],
-answer: "Temperatuur geeft aan hoe warm of koud iets is. Ze hangt samen met de gemiddelde bewegingsenergie van de deeltjes in een stof."
-},
-
-{
-keywords: ["koken", "kookpunt water"],
-answer: "Water kookt bij ongeveer 100 graden Celsius op zeeniveau. Het kookpunt verandert wanneer de luchtdruk verandert."
-},
-
-{
-keywords: ["vriezen", "vriespunt water"],
-answer: "Zuiver water bevriest bij ongeveer 0 graden Celsius onder normale atmosferische druk."
-},
-
-{
-keywords: ["wiskunde"],
-answer: "Wiskunde is de studie van getallen, structuren, patronen, vormen en relaties. Ze wordt gebruikt in wetenschap, techniek en dagelijks leven."
-},
-
-{
-keywords: ["pi", "getal pi"],
-answer: "Pi (π) is de verhouding tussen de omtrek van een cirkel en zijn diameter. De waarde is ongeveer 3,14159."
-},
-
-{
-keywords: ["pythagoras"],
-answer: "De stelling van Pythagoras geldt voor rechthoekige driehoeken: a² + b² = c², waarbij c de schuine zijde is."
-},
-
-{
-keywords: ["taal"],
-answer: "Taal is een systeem waarmee mensen informatie, gedachten en gevoelens communiceren met woorden, tekens en grammaticale regels."
-},
-
-{
-keywords: ["muziek"],
-answer: "Muziek is een kunstvorm waarin geluiden en stiltes georganiseerd worden in ritme, melodie en harmonie."
-},
-
-{
-keywords: ["sport"],
-answer: "Sport omvat lichamelijke activiteiten en wedstrijden die vaak regels, vaardigheden en training vereisen."
-},
-
-{
-keywords: ["voetbal"],
-answer: "Voetbal is een teamsport waarin twee teams proberen de bal in het doel van de tegenstander te krijgen. Een standaardwedstrijd duurt 90 minuten, verdeeld in twee helften."
-},
-
-{
-keywords: ["schaken"],
-answer: "Schaken is een strategiespel voor twee spelers. Het doel is de koning van de tegenstander schaakmat te zetten."
-},
-
-{
-keywords: ["gezondheid", "gezond leven"],
-answer: "Gezondheid hangt onder andere samen met voldoende slaap, gevarieerd eten, beweging, ontspanning en goede sociale contacten."
-},
-
-{
-keywords: ["slaap"],
-answer: "Slaap is belangrijk voor herstel, geheugen, concentratie en lichamelijke ontwikkeling. De benodigde hoeveelheid slaap verschilt per leeftijd."
-},
-
-{
-keywords: ["klimaatverandering", "opwarming van de aarde"],
-answer: "Klimaatverandering is een langdurige verandering van het klimaat. De huidige opwarming wordt vooral veroorzaakt door menselijke uitstoot van broeikasgassen."
-},
-
-{
-keywords: ["recycling"],
-answer: "Recycling is het verwerken van gebruikte materialen tot nieuwe grondstoffen of producten. Het kan afval en het gebruik van nieuwe grondstoffen verminderen."
-},
-
-{
-keywords: ["vulkaan"],
-answer: "Een vulkaan is een opening in de aardkorst waar magma, gas en soms as naar buiten kunnen komen."
-},
-
-{
-keywords: ["aardbeving"],
-answer: "Een aardbeving is een trilling van de aardkorst, meestal veroorzaakt door beweging langs breuken in de aardplaten."
-},
-
-{
-keywords: ["dinosaurussen", "dinosaurus"],
-answer: "Dinosaurussen waren een diverse groep reptielen die miljoenen jaren geleden leefden. Vogels zijn de levende afstammelingen van een groep dinosaurussen."
-},
-
-{
-keywords: ["evolutie"],
-answer: "Evolutie is verandering van erfelijke eigenschappen in populaties over generaties. Natuurlijke selectie is een belangrijk mechanisme van evolutie."
-},
-
-{
-keywords: ["democratie"],
-answer: "Democratie is een bestuursvorm waarbij burgers invloed hebben op het bestuur, bijvoorbeeld door verkiezingen."
-},
-
-{
-keywords: ["economie"],
-answer: "Economie bestudeert hoe mensen en organisaties middelen gebruiken, goederen en diensten produceren en keuzes maken."
-},
-
-{
-keywords: ["inflatie"],
-answer: "Inflatie is een algemene stijging van prijzen. Daardoor kan hetzelfde bedrag geld na verloop van tijd minder kopen."
-},
-
-{
-keywords: ["privacy"],
-answer: "Privacy is het recht en de mogelijkheid om persoonlijke informatie en persoonlijke levenssfeer te beschermen."
-},
-
-{
-keywords: ["cyberveiligheid", "veilig internet"],
-answer: "Cyberveiligheid gaat over het beschermen van computers, accounts en gegevens tegen digitale bedreigingen. Gebruik sterke wachtwoorden en deel nooit geheime codes."
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
 }
 
-];
+function ask(text) {
+  questionInput.value = text;
+  sendMessage();
+}
 
-/* ============================
-   OVERZICHT VAN VRAGEN
-============================ */
+function sendMessage() {
+  const question = questionInput.value.trim();
+
+  if (!question) return;
+
+  addMessage("JIJ: " + question, "user");
+
+  questionInput.value = "";
+  statusText.textContent = "PROCESSING...";
+
+  const answer = findAnswer(question);
+
+  addMessage("JARVIS: " + answer, "jarvis");
+
+  statusText.textContent = "SYSTEM READY";
+}
+
+questionInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
+// =====================================
+// JARVIS HELP / EXAMPLE QUESTIONS
+// =====================================
 
 function getHelpAnswer() {
-  return `JARVIS: Dit zijn onderwerpen waarover mijn kennisbank antwoorden bevat:
+  return `Ik kan je helpen met allerlei onderwerpen!
 
-🌌 RUIMTE EN ASTRONOMIE
+🧠 TECHNOLOGIE
+• Wat is kunstmatige intelligentie?
+• Hoe werkt het internet?
+• Wat is een computer?
+• Wat is HTML?
+• Wat is JavaScript?
+
+🌌 RUIMTE
+• Hoe groot is het heelal?
 • Wat is een zwart gat?
-• Wat is de zon?
-• Wat is Mars?
-• Wat is Jupiter?
-• Wat is Saturnus?
-• Wat is het universum?
+• Hoe ontstaan sterren?
+• Wat is de maan?
 
 🔬 WETENSCHAP
-• Waarom is de lucht blauw?
 • Wat is zwaartekracht?
+• Hoe werkt elektriciteit?
+• Waarom is de lucht blauw?
 • Wat is een atoom?
-• Wat is een molecuul?
-• Hoe werkt fotosynthese?
-• Wat is energie?
-• Wat is elektriciteit?
-
-💻 TECHNOLOGIE
-• Wat is kunstmatige intelligentie?
-• Wat is HTML?
-• Wat is CSS?
-• Wat is JavaScript?
-• Wat doet een CPU?
-• Wat is RAM?
-• Wat is een GPU?
 
 🌍 AARDRIJKSKUNDE
-• Wat is Nederland?
-• Wat is Amsterdam?
-• Wat is Europa?
-• Welke oceanen zijn er?
-• Wat is water?
+• Wat is de grootste oceaan?
+• Wat is de hoofdstad van Japan?
+• Hoeveel continenten zijn er?
 
 📚 GESCHIEDENIS
-• Wie was Albert Einstein?
-• Wie was Isaac Newton?
-• Wat was het Romeinse Rijk?
-• Wat was het oude Egypte?
-• Wanneer was de Eerste Wereldoorlog?
-• Wanneer was de Tweede Wereldoorlog?
+• Wie waren de Romeinen?
+• Wanneer begon de Tweede Wereldoorlog?
+• Wie was Napoleon?
+
+💻 COMPUTERS
+• Wat is een processor?
+• Wat is RAM?
+• Hoe werkt JavaScript?
+• Wat is cybersecurity?
 
 🧬 BIOLOGIE
+• Hoe werkt het menselijk hart?
 • Wat is DNA?
-• Wat zijn cellen?
-• Hoe werkt het hart?
-• Wat doen de longen?
-• Wat is evolutie?
+• Hoe groeien planten?
 
 ➗ WISKUNDE
-• Wat is pi?
 • Wat is de stelling van Pythagoras?
+• Hoe bereken je een percentage?
+• Wat is een priemgetal?
 
-🌱 NATUUR EN MILIEU
-• Wat is klimaatverandering?
-• Hoe ontstaat een aardbeving?
-• Wat is recycling?
-• Wat is een vulkaan?
-
-🎵 ANDERE ONDERWERPEN
-• Wat is muziek?
-• Wat is sport?
+⚽ SPORT
 • Hoe werkt voetbal?
-• Wat is schaken?
-• Wat is democratie?
-• Wat is economie?
-• Wat is privacy?
+• Wat zijn de Olympische Spelen?
 
-Je kunt de vragen ook in je eigen woorden stellen.
+🌱 NATUUR
+• Wat is klimaatverandering?
+• Hoe ontstaat regen?
+• Wat is fotosynthese?
 
-Mijn kennisbank is offline en bevat niet elk mogelijk antwoord. Voor actuele of onbekende vragen kun je ChatGPT Free openen.`;
+Je kunt ook gewoon een andere vraag proberen.
+Ik geef antwoord op basis van mijn ingebouwde kennisbank.`;
 }
 
-/* ============================
-   VRAAGHERKENNING
-============================ */
+// =====================================
+// KNOWLEDGE DATABASE
+// =====================================
 
-function normalize(text) {
+const knowledge = [
+  {
+    keywords: ["kunstmatige intelligentie", "wat is ai", "artificial intelligence"],
+    answer: "Kunstmatige intelligentie (AI) is technologie waarmee computers taken kunnen uitvoeren waarvoor normaal menselijke intelligentie nodig is, zoals taal begrijpen, patronen herkennen en problemen oplossen."
+  },
+  {
+    keywords: ["internet", "hoe werkt internet"],
+    answer: "Het internet is een wereldwijd netwerk van verbonden computers. Ze sturen gegevens naar elkaar via netwerkverbindingen en gebruiken protocollen zoals TCP/IP."
+  },
+  {
+    keywords: ["html"],
+    answer: "HTML is de taal waarmee de structuur van webpagina's wordt gemaakt. Je gebruikt bijvoorbeeld h1 voor een titel, p voor een paragraaf en button voor een knop."
+  },
+  {
+    keywords: ["javascript", "js"],
+    answer: "JavaScript is een programmeertaal waarmee websites interactief worden. Je kunt er bijvoorbeeld knoppen, spelletjes, menu's en chatinterfaces mee maken."
+  },
+  {
+    keywords: ["css"],
+    answer: "CSS bepaalt hoe een website eruitziet. Je gebruikt CSS voor kleuren, lettertypen, afstanden, animaties en de indeling van pagina's."
+  },
+  {
+    keywords: ["computer", "wat is een computer"],
+    answer: "Een computer is een apparaat dat gegevens verwerkt volgens instructies. Belangrijke onderdelen zijn de processor, het geheugen en de opslag."
+  },
+  {
+    keywords: ["processor", "cpu"],
+    answer: "De CPU is de centrale processor van een computer. Hij voert instructies uit en verwerkt berekeningen."
+  },
+  {
+    keywords: ["ram", "werkgeheugen"],
+    answer: "RAM is tijdelijk werkgeheugen. Het bewaart gegevens die de computer op dat moment gebruikt. Wanneer de computer uitgaat, wordt RAM leeg."
+  },
+  {
+    keywords: ["ssd", "harde schijf", "opslag"],
+    answer: "Een SSD of harde schijf bewaart bestanden en programma's, ook wanneer de computer uitstaat. Een SSD is meestal sneller dan een traditionele harde schijf."
+  },
+  {
+    keywords: ["zwart gat"],
+    answer: "Een zwart gat is een gebied in de ruimte met zo'n sterke zwaartekracht dat niets binnen de waarnemingshorizon kan ontsnappen, zelfs licht niet."
+  },
+  {
+    keywords: ["heelal", "universum", "hoe groot is het heelal"],
+    answer: "Het waarneembare heelal is ongeveer 93 miljard lichtjaar in diameter. Het volledige heelal kan groter zijn; dat weten we niet zeker."
+  },
+  {
+    keywords: ["zon"],
+    answer: "De zon is een ster in het centrum van ons zonnestelsel. Ze produceert energie door kernfusie en geeft licht en warmte af."
+  },
+  {
+    keywords: ["maan"],
+    answer: "De maan is de natuurlijke satelliet van de aarde. Haar zwaartekracht helpt onder andere de getijden van de oceanen te veroorzaken."
+  },
+  {
+    keywords: ["mars"],
+    answer: "Mars is de vierde planeet vanaf de zon. Hij wordt de rode planeet genoemd vanwege ijzeroxide in het oppervlak."
+  },
+  {
+    keywords: ["zwaartekracht", "gravitatie"],
+    answer: "Zwaartekracht is de aantrekkingskracht tussen objecten met massa. Ze houdt planeten in banen en zorgt ervoor dat voorwerpen naar de aarde vallen."
+  },
+  {
+    keywords: ["elektriciteit", "elektrische stroom"],
+    answer: "Elektrische stroom is de beweging van elektrische lading. In een eenvoudig circuit stroomt lading door een geleidend materiaal."
+  },
+  {
+    keywords: ["atoom"],
+    answer: "Een atoom bestaat uit een kern met protonen en meestal neutronen, met elektronen eromheen. Atomen vormen de bouwstenen van gewone materie."
+  },
+  {
+    keywords: ["lucht blauw", "waarom is de lucht blauw"],
+    answer: "De lucht lijkt blauw doordat moleculen in de atmosfeer blauw licht sterker verstrooien dan rood licht. Dit heet Rayleighverstrooiing."
+  },
+  {
+    keywords: ["water", "h2o"],
+    answer: "Water is een molecuul dat bestaat uit twee waterstofatomen en één zuurstofatoom: H₂O. Het is essentieel voor het leven zoals we dat kennen."
+  },
+  {
+    keywords: ["fotosynthese"],
+    answer: "Bij fotosynthese gebruiken planten lichtenergie om water en koolstofdioxide om te zetten in suikers en zuurstof."
+  },
+  {
+    keywords: ["dna"],
+    answer: "DNA bevat genetische informatie. Het helpt bepalen hoe levende organismen zich ontwikkelen en functioneren."
+  },
+  {
+    keywords: ["hart", "menselijk hart"],
+    answer: "Het hart is een spier die bloed door het lichaam pompt. Het bloed vervoert zuurstof en voedingsstoffen naar cellen."
+  },
+  {
+    keywords: ["romeinen", "romeinse rijk"],
+    answer: "De Romeinen bouwden een groot rijk rond de Middellandse Zee. Ze stonden bekend om hun wegen, aquaducten, bestuur en architectuur."
+  },
+  {
+    keywords: ["napoleon"],
+    answer: "Napoleon Bonaparte was een Franse militaire en politieke leider. Hij werd keizer van Frankrijk en speelde een grote rol in de Europese geschiedenis."
+  },
+  {
+    keywords: ["tweede wereldoorlog", "woii"],
+    answer: "De Tweede Wereldoorlog duurde van 1939 tot 1945. Het was een wereldwijde oorlog waarin nazi-Duitsland en zijn bondgenoten tegenover de geallieerden stonden."
+  },
+  {
+    keywords: ["japan", "hoofdstad van japan"],
+    answer: "De hoofdstad van Japan is Tokio."
+  },
+  {
+    keywords: ["oceaan", "grootste oceaan"],
+    answer: "De Stille Oceaan is de grootste oceaan op aarde."
+  },
+  {
+    keywords: ["continenten", "hoeveel continenten"],
+    answer: "Vaak worden zeven continenten onderscheiden: Azië, Afrika, Noord-Amerika, Zuid-Amerika, Antarctica, Europa en Oceanië."
+  },
+  {
+    keywords: ["klimaatverandering"],
+    answer: "Klimaatverandering is een langdurige verandering van het klimaat. De huidige snelle opwarming wordt vooral veroorzaakt door menselijke uitstoot van broeikasgassen."
+  },
+  {
+    keywords: ["regen", "hoe ontstaat regen"],
+    answer: "Regen ontstaat wanneer waterdamp afkoelt en condenseert tot druppels in wolken. Als de druppels groot genoeg worden, vallen ze naar beneden."
+  },
+  {
+    keywords: ["voetbal"],
+    answer: "Voetbal wordt meestal gespeeld door twee teams van elf spelers. Het doel is om de bal in het doel van de tegenstander te krijgen, meestal met de voeten."
+  },
+  {
+    keywords: ["olympische spelen", "olympische"],
+    answer: "De Olympische Spelen zijn internationale sportevenementen die meestal elke vier jaar plaatsvinden, met aparte zomer- en winterspelen."
+  },
+  {
+    keywords: ["pythagoras", "stelling van pythagoras"],
+    answer: "In een rechthoekige driehoek geldt: a² + b² = c². Hierbij is c de schuine zijde."
+  },
+  {
+    keywords: ["percentage", "procent"],
+    answer: "Een percentage betekent een deel van honderd. Bijvoorbeeld: 25% van 80 is 0,25 × 80 = 20."
+  },
+  {
+    keywords: ["priemgetal"],
+    answer: "Een priemgetal is een geheel getal groter dan 1 dat alleen deelbaar is door 1 en zichzelf. Voorbeelden zijn 2, 3, 5, 7 en 11."
+  },
+  {
+    keywords: ["robot"],
+    answer: "Een robot is een machine die taken kan uitvoeren. Sommige robots volgen vaste programma's; andere gebruiken sensoren en AI om op hun omgeving te reageren."
+  },
+  {
+    keywords: ["cybersecurity", "online veiligheid"],
+    answer: "Cybersecurity gaat over het beschermen van computers, netwerken en gegevens tegen digitale bedreigingen. Sterke wachtwoorden en updates helpen je apparaten veiliger te houden."
+  },
+  {
+    keywords: ["browser", "webbrowser"],
+    answer: "Een webbrowser is een programma waarmee je websites bekijkt, zoals Chrome, Firefox, Safari of Edge."
+  },
+  {
+    keywords: ["wifi"],
+    answer: "Wi-Fi gebruikt radiogolven om apparaten draadloos met een lokaal netwerk te verbinden. Een router kan dat netwerk met het internet verbinden."
+  },
+  {
+    keywords: ["cloud"],
+    answer: "De cloud betekent dat bestanden of diensten op computerservers via internet beschikbaar zijn, in plaats van alleen op je eigen apparaat."
+  },
+  {
+    keywords: ["lichtsnelheid"],
+    answer: "De lichtsnelheid in een vacuüm is ongeveer 300.000 kilometer per seconde."
+  },
+  {
+    keywords: ["melkweg"],
+    answer: "De Melkweg is het sterrenstelsel waarin ons zonnestelsel zich bevindt. Ze bevat honderden miljarden sterren."
+  },
+  {
+    keywords: ["saturnus"],
+    answer: "Saturnus is een gasreus die bekendstaat om zijn opvallende ringen, gemaakt van ijs- en steenachtige deeltjes."
+  },
+  {
+    keywords: ["jupiter"],
+    answer: "Jupiter is de grootste planeet in ons zonnestelsel. Hij is een gasreus en heeft een grote storm die de Grote Rode Vlek wordt genoemd."
+  },
+  {
+    keywords: ["vulkanen", "vulkaan"],
+    answer: "Een vulkaan is een opening in de aardkorst waar magma, gas en soms as naar buiten kunnen komen."
+  },
+  {
+    keywords: ["aardbevingen", "aardbeving"],
+    answer: "Een aardbeving ontstaat wanneer energie in de aardkorst plotseling vrijkomt, vaak door beweging langs breuken tussen tektonische platen."
+  },
+  {
+    keywords: ["evolutie"],
+    answer: "Evolutie is verandering van erfelijke eigenschappen in populaties over generaties. Natuurlijke selectie is een belangrijk mechanisme van evolutie."
+  },
+  {
+    keywords: ["brein", "hersenen"],
+    answer: "De hersenen verwerken informatie en sturen veel functies van het lichaam aan. Ze spelen een rol bij denken, geheugen, beweging en emoties."
+  },
+  {
+    keywords: ["kunst"],
+    answer: "Kunst is een vorm van menselijke expressie. Ze kan bestaan uit schilderijen, muziek, beeldhouwkunst, fotografie, theater en veel andere vormen."
+  },
+  {
+    keywords: ["muziek"],
+    answer: "Muziek is een georganiseerde combinatie van geluiden, ritme en vaak melodie en harmonie. Mensen gebruiken muziek voor expressie, ontspanning en cultuur."
+  },
+  {
+    keywords: ["taal", "talen"],
+    answer: "Een taal is een systeem waarmee mensen communiceren. Talen gebruiken woorden, grammatica en klanken of tekens om betekenis over te brengen."
+  },
+  {
+    keywords: ["geschiedenis"],
+    answer: "Geschiedenis bestudeert gebeurtenissen en ontwikkelingen uit het verleden aan de hand van bronnen, zoals documenten, voorwerpen en archeologische vondsten."
+  },
+  {
+    keywords: ["nederland"],
+    answer: "Nederland ligt in West-Europa. De hoofdstad is Amsterdam en de regeringszetel is Den Haag."
+  },
+  {
+    keywords: ["belgie"],
+    answer: "België ligt in West-Europa. De hoofdstad is Brussel."
+  },
+  {
+    keywords: ["engeland", "verenigd koninkrijk"],
+    answer: "Het Verenigd Koninkrijk bestaat uit Engeland, Schotland, Wales en Noord-Ierland. De hoofdstad is Londen."
+  },
+  {
+    keywords: ["frankrijk"],
+    answer: "Frankrijk is een land in West-Europa. De hoofdstad is Parijs."
+  },
+  {
+    keywords: ["duitsland"],
+    answer: "Duitsland ligt in Midden-Europa. De hoofdstad is Berlijn."
+  },
+  {
+    keywords: ["emoji", "wat betekent"],
+    answer: "Een emoji is een klein digitaal symbool dat een emotie, object, idee of activiteit kan weergeven."
+  },
+  {
+    keywords: ["interessant weetje", "weetje"],
+    answer: "Een interessant weetje: een dag op Venus duurt langer dan een Venusjaar. Venus draait heel langzaam om zijn as."
+  }
+];
+
+// =====================================
+// QUESTION MATCHING
+// =====================================
+
+function normalizeText(text) {
   return text
     .toLowerCase()
-    .replace(/[?!.,;:()]/g, " ")
-    .replace(/\s+/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[?!.,;:]/g, "")
     .trim();
 }
 
 function findAnswer(question) {
-  const q = normalize(question);
+  const q = normalizeText(question);
 
-  /* Herken vragen over JARVIS' mogelijkheden */
-
+  // Herken vragen over wat JARVIS kan beantwoorden
   if (
     q.includes("welke vragen") ||
-    q.includes("wat kan ik vragen") ||
-    q.includes("waar kan jij mee helpen") ||
-    q.includes("wat weet jij") ||
-    q.includes("wat kun jij beantwoorden") ||
-    q.includes("wat kan jij beantwoorden") ||
     q.includes("wat kan je beantwoorden") ||
+    q.includes("wat kan jij beantwoorden") ||
+    q.includes("wat kan ik vragen") ||
+    q.includes("wat weet je allemaal") ||
+    q.includes("welke onderwerpen") ||
     q.includes("onderwerpen") ||
     q.includes("kennisbank")
   ) {
     return getHelpAnswer();
   }
 
-  /* Zoek naar het beste antwoord */
+  // Begroetingen
+  if (
+    q === "hoi" ||
+    q === "hallo" ||
+    q === "hey" ||
+    q === "goedemorgen" ||
+    q === "goedenavond"
+  ) {
+    return "Hallo! Waarmee kan ik je helpen?";
+  }
 
-  let bestScore = 0;
+  if (q.includes("hoe gaat het")) {
+    return "Bedankt voor het vragen! Mijn systeem werkt goed. Waar kan ik je mee helpen?";
+  }
+
+  if (q.includes("wie ben je") || q.includes("wat ben je")) {
+    return "Ik ben JARVIS, een lokale HTML-assistent met een ingebouwde kennisbank.";
+  }
+
+  if (q.includes("bedankt") || q.includes("dank je")) {
+    return "Graag gedaan!";
+  }
+
+  if (q.includes("grap")) {
+    return "Waarom kan een computer nooit honger hebben? Omdat hij altijd bytes heeft!";
+  }
+
+  // Zoek in de kennisbank
   let bestAnswer = null;
+  let bestScore = 0;
 
   for (const item of knowledge) {
+    let score = 0;
+
     for (const keyword of item.keywords) {
-      const k = normalize(keyword);
-
-      if (q.includes(k)) {
-        const score = k.length;
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestAnswer = item.answer;
-        }
+      if (q.includes(normalizeText(keyword))) {
+        score += normalizeText(keyword).length;
       }
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestAnswer = item.answer;
     }
   }
 
@@ -762,98 +725,45 @@ function findAnswer(question) {
   return generateGeneralAnswer(question);
 }
 
-/* ============================
-   ALGEMENE REACTIES
-============================ */
+// =====================================
+// FALLBACK
+// =====================================
 
 function generateGeneralAnswer(question) {
-  const q = normalize(question);
+  return `Ik heb geen specifiek antwoord gevonden op "${question}".
 
-  if (q.startsWith("wat is ")) {
-    const subject = question
-      .slice(7)
-      .replace(/[?!.]$/, "");
+Probeer je vraag anders te formuleren of vraag bijvoorbeeld:
 
-    return subject +
-      " is een onderwerp waarover mijn offline kennisbank " +
-      "nog geen specifiek antwoord heeft. " +
-      "Open ChatGPT Free voor meer informatie.";
-  }
+• Welke vragen kan je beantwoorden?
+• Wat is kunstmatige intelligentie?
+• Hoe werkt het internet?
+• Wat is HTML?
 
-  if (q.startsWith("wie is ") || q.startsWith("wie was ")) {
-    return "Ik herken deze persoon niet in mijn ingebouwde kennisbank. " +
-      "Open ChatGPT Free om meer informatie te zoeken.";
-  }
-
-  if (q.includes("waarom")) {
-    return "Dat is een waarom-vraag. Mijn offline kennisbank bevat " +
-      "nog geen passend antwoord. ChatGPT Free kan je helpen met " +
-      "een uitgebreidere uitleg.";
-  }
-
-  if (q.includes("hoe werkt")) {
-    return "Ik heb nog geen specifiek antwoord over hoe dit werkt. " +
-      "Open ChatGPT Free voor een uitleg in stappen.";
-  }
-
-  return "Ik heb je vraag ontvangen, maar ik heb geen passend antwoord " +
-    "in mijn offline kennisbank. Je kunt ChatGPT Free openen " +
-    "om je vraag daar te stellen.";
+Mijn lokale kennisbank bevat vooraf gemaakte antwoorden. Voor vragen die ik niet ken, kun je ChatGPT openen via de knop "Open ChatGPT".`;
 }
 
-/* ============================
-   CHATFUNCTIES
-============================ */
-
-function addMessage(text, type) {
-  const div = document.createElement("div");
-
-  div.className = "message " + type;
-  div.textContent = text;
-
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
-}
-
-function ask(text) {
-  input.value = text;
-  sendMessage();
-}
-
-function sendMessage() {
-  const question = input.value.trim();
-
-  if (!question) return;
-
-  addMessage("Jij: " + question, "user");
-  input.value = "";
-
-  statusText.textContent = "JARVIS IS THINKING...";
-  globeText.textContent = "...";
-
-  setTimeout(() => {
-    const answer = findAnswer(question);
-
-    addMessage(answer, "ai");
-
-    statusText.textContent = "SYSTEM ONLINE • READY";
-    globeText.textContent = "JARVIS";
-  }, 350);
-}
+// =====================================
+// CHATGPT BUTTON
+// =====================================
 
 function openChatGPT() {
   window.open("https://chatgpt.com", "_blank");
 }
 
+// =====================================
+// CLEAR CHAT
+// =====================================
+
 function clearChat() {
-  messages.innerHTML = "";
+  chat.innerHTML = "";
 
   addMessage(
-    "JARVIS: Gesprek gewist. Ik ben weer klaar voor vragen.",
-    "ai"
+    "JARVIS: Chat gewist. Ik ben klaar voor je volgende vraag.",
+    "jarvis"
   );
-}
 
+  statusText.textContent = "SYSTEM READY";
+}
 </script>
 
 </body>

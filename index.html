@@ -21,30 +21,30 @@ body {
 
 header {
   text-align: center;
-  padding: 20px;
+  padding: 18px;
+  font-size: 25px;
   letter-spacing: 5px;
-  font-size: 24px;
   text-shadow: 0 0 15px #00d9ff;
 }
 
 #status {
   text-align: center;
-  color: #6aebff;
   font-size: 12px;
   letter-spacing: 3px;
+  color: #6aebff;
 }
 
 #globe {
   position: absolute;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  border: 2px solid #00cfff;
-  box-shadow: 0 0 30px #007bff,
-              inset 0 0 35px #007bff;
-  top: 50%;
+  width: 260px;
+  height: 260px;
+  top: 43%;
   left: 50%;
   transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #00cfff;
+  box-shadow: 0 0 35px #007bff,
+              inset 0 0 35px #007bff;
   overflow: hidden;
   animation: pulse 3s infinite;
 }
@@ -57,14 +57,14 @@ header {
     repeating-linear-gradient(
       0deg,
       transparent 0px,
-      transparent 23px,
-      #00d9ff55 24px
+      transparent 22px,
+      #00d9ff55 23px
     ),
     repeating-linear-gradient(
       90deg,
       transparent 0px,
-      transparent 23px,
-      #00d9ff55 24px
+      transparent 22px,
+      #00d9ff55 23px
     );
   border-radius: 50%;
   animation: rotate 12s linear infinite;
@@ -76,17 +76,6 @@ header {
   inset: 25px;
   border: 1px solid #00d9ff;
   border-radius: 50%;
-  box-shadow: 0 0 20px #00d9ff;
-}
-
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 25px #007bff, inset 0 0 35px #007bff; }
-  50% { box-shadow: 0 0 55px #00d9ff, inset 0 0 55px #007bff; }
 }
 
 #globeText {
@@ -100,38 +89,54 @@ header {
   z-index: 2;
 }
 
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 25px #007bff,
+                inset 0 0 35px #007bff;
+  }
+  50% {
+    box-shadow: 0 0 55px #00d9ff,
+                inset 0 0 55px #007bff;
+  }
+}
+
 #suggestions {
   position: absolute;
-  top: calc(50% + 165px);
+  top: calc(43% + 150px);
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
-  width: 90%;
+  gap: 8px;
+  width: 95%;
 }
 
-#suggestions button {
+button {
   background: #061b2d;
   border: 1px solid #00d9ff;
   color: #00d9ff;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 20px;
   cursor: pointer;
 }
 
-#suggestions button:hover {
+button:hover {
   background: #00d9ff;
   color: #00111c;
 }
 
 #chat {
   position: absolute;
-  bottom: 20px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(600px, 94%);
+  width: min(600px, 96%);
   background: #06111f;
   border: 1px solid #007bff;
   border-radius: 12px;
@@ -140,7 +145,7 @@ header {
 }
 
 #messages {
-  height: 140px;
+  height: 120px;
   overflow-y: auto;
   font-size: 14px;
   line-height: 1.5;
@@ -176,31 +181,28 @@ input {
   outline: none;
 }
 
-button.send {
-  background: #007bff;
-  border: none;
-  color: white;
-  padding: 12px 18px;
+#chatGPTButton {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
   border-radius: 6px;
-  cursor: pointer;
-}
-
-button.send:hover {
-  background: #00aaff;
+  background: #007bff;
+  color: white;
 }
 
 @media (max-height: 650px) {
   #globe {
-    width: 190px;
-    height: 190px;
+    width: 170px;
+    height: 170px;
+    top: 35%;
   }
 
   #suggestions {
-    top: calc(50% + 115px);
+    top: calc(35% + 100px);
   }
 
   #messages {
-    height: 90px;
+    height: 80px;
   }
 }
 </style>
@@ -219,7 +221,7 @@ button.send:hover {
   <button onclick="ask('Wie ben jij?')">Wie ben jij?</button>
   <button onclick="ask('Wat kun je doen?')">Wat kun je doen?</button>
   <button onclick="ask('Vertel een grap')">Vertel een grap</button>
-  <button onclick="ask('Help mij met programmeren')">Programmeren</button>
+  <button onclick="ask('Wat is kunstmatige intelligentie?')">Wat is AI?</button>
 </div>
 
 <div id="chat">
@@ -230,12 +232,19 @@ button.send:hover {
   </div>
 
   <div id="inputRow">
-    <input id="userInput"
+    <input
+      id="userInput"
       placeholder="Typ een bericht..."
-      onkeydown="if(event.key==='Enter') sendMessage()">
+      onkeydown="if(event.key==='Enter') sendMessage()"
+    >
 
-    <button class="send" onclick="sendMessage()">Verstuur</button>
+    <button onclick="sendMessage()">Verstuur</button>
   </div>
+
+  <button id="chatGPTButton"
+    onclick="openChatGPT()">
+    Open ChatGPT Free
+  </button>
 </div>
 
 <script>
@@ -260,24 +269,24 @@ function ask(text) {
 function getResponse(text) {
   const t = text.toLowerCase();
 
-  if (t.includes("wie ben jij") || t.includes("jouw naam")) {
-    return "Ik ben JARVIS, jouw persoonlijke digitale assistent.";
+  if (t.includes("wie ben jij")) {
+    return "Ik ben JARVIS, jouw digitale assistent.";
   }
 
-  if (t.includes("wat kun je") || t.includes("help")) {
-    return "Ik kan vragen beantwoorden, ideeën bedenken, uitleg geven, helpen met programmeren en gesprekken voeren.";
+  if (t.includes("wat kun je")) {
+    return "Ik kan eenvoudige vragen beantwoorden, ideeën bedenken en je helpen met programmeren.";
   }
 
-  if (t.includes("hallo") || t.includes("hoi") || t.includes("hey")) {
-    return "Hallo! Ik ben online. Wat kan ik voor je doen?";
+  if (t.includes("hallo") || t.includes("hoi")) {
+    return "Hallo! JARVIS is online. Wat kan ik voor je doen?";
   }
 
   if (t.includes("grap")) {
-    return "Waarom kunnen computers zo goed rekenen? Omdat ze altijd op hun eigen geheugen kunnen vertrouwen!";
+    return "Waarom zijn computers nooit moe? Omdat ze altijd in slaapstand kunnen!";
   }
 
   if (t.includes("tijd")) {
-    return "De huidige tijd op jouw apparaat is " +
+    return "Het is nu " +
       new Date().toLocaleTimeString("nl-NL") + ".";
   }
 
@@ -286,21 +295,20 @@ function getResponse(text) {
       new Date().toLocaleDateString("nl-NL") + ".";
   }
 
+  if (t.includes("kunstmatige intelligentie") ||
+      t.includes("wat is ai")) {
+    return "Kunstmatige intelligentie is technologie waarmee computers taken kunnen uitvoeren waarvoor normaal menselijke intelligentie nodig is, zoals taal begrijpen en problemen oplossen.";
+  }
+
   if (t.includes("programmeer") || t.includes("code")) {
-    return "Ik kan je helpen met HTML, CSS en JavaScript. Vertel me wat je wilt bouwen.";
+    return "Ik kan voorbeelden geven van HTML, CSS en JavaScript. Voor uitgebreide hulp kun je ChatGPT Free openen.";
   }
 
   if (t.includes("bedankt")) {
-    return "Graag gedaan. Ik sta klaar voor je volgende opdracht.";
+    return "Graag gedaan!";
   }
 
-  if (t.includes("doei") || t.includes("tot ziens")) {
-    return "Tot ziens. JARVIS gaat terug naar stand-by.";
-  }
-
-  return "Ik heb je bericht ontvangen: \"" + text +
-    "\". Deze offline versie heeft geen echte taalmodel-AI. " +
-    "Je kunt mijn ingebouwde reacties uitbreiden in de getResponse-functie.";
+  return "Ik heb je bericht ontvangen. Voor een uitgebreider antwoord kun je ChatGPT Free openen via de blauwe knop hieronder.";
 }
 
 function sendMessage() {
@@ -312,20 +320,22 @@ function sendMessage() {
   input.value = "";
 
   statusText.textContent = "JARVIS IS THINKING...";
-  globeText.textContent = "..."
+  globeText.textContent = "...";
 
   setTimeout(() => {
     const response = getResponse(text);
+
     addMessage("JARVIS: " + response, "ai");
 
     statusText.textContent = "SYSTEM ONLINE • READY";
     globeText.textContent = "JARVIS";
   }, 500);
 }
+
+function openChatGPT() {
+  window.open("https://chatgpt.com", "_blank");
+}
 </script>
 
 </body>
 </html>
-<button onclick="window.open('https://chatgpt.com', '_blank')">
-  Open ChatGPT
-</button>

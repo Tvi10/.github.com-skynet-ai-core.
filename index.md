@@ -514,6 +514,8 @@ function startListening() {
     document.getElementById("voiceStatus").textContent =
       "Niet beschikbaar";
   };
+  <input id="userInput" placeholder="Typ een opdracht...">
+<button onclick="sendMessage()">Verstuur</button> 
 
   recognition.onend = () => {
     setState("", "JARVIS STANDBY");

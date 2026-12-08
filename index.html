@@ -44,9 +44,9 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: pulse 3s infinite;
   position: relative;
   overflow: hidden;
+  animation: pulse 3s infinite;
 }
 
 #globe::before {
@@ -70,7 +70,7 @@ header {
   animation: rotate 12s linear infinite;
 }
 
-#globe span {
+#globeText {
   z-index: 1;
   font-size: 22px;
   font-weight: bold;
@@ -78,7 +78,9 @@ header {
 }
 
 @keyframes rotate {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes pulse {
@@ -158,17 +160,16 @@ input {
   outline: none;
 }
 
-#chatGPT {
+#chatGPT,
+#clear {
   display: block;
   width: 100%;
   margin-top: 9px;
-  background: #007bff;
-  color: white;
 }
 
-#clear {
-  margin-top: 8px;
-  width: 100%;
+#chatGPT {
+  background: #007bff;
+  color: white;
 }
 
 .small {
@@ -190,26 +191,48 @@ input {
 </div>
 
 <div id="suggestions">
-  <button onclick="ask('Wat is kunstmatige intelligentie?')">Wat is AI?</button>
-  <button onclick="ask('Waarom is de lucht blauw?')">Waarom is de lucht blauw?</button>
-  <button onclick="ask('Wat is een zwart gat?')">Zwarte gaten</button>
-  <button onclick="ask('Wie was Albert Einstein?')">Einstein</button>
-  <button onclick="ask('Wat is HTML?')">Programmeren</button>
+  <button onclick="ask('Welke vragen kan jij beantwoorden?')">
+    Welke vragen kan ik stellen?
+  </button>
+
+  <button onclick="ask('Wat is kunstmatige intelligentie?')">
+    Wat is AI?
+  </button>
+
+  <button onclick="ask('Waarom is de lucht blauw?')">
+    Waarom is de lucht blauw?
+  </button>
+
+  <button onclick="ask('Wat is een zwart gat?')">
+    Zwarte gaten
+  </button>
+
+  <button onclick="ask('Wie was Albert Einstein?')">
+    Einstein
+  </button>
+
+  <button onclick="ask('Wat is HTML?')">
+    Programmeren
+  </button>
 </div>
 
 <div id="chat">
   <div id="messages">
     <div class="message ai">
       JARVIS: Hallo! Mijn kennisbank is gestart.
-      Stel een vraag over wetenschap, geschiedenis,
+      Vraag me iets over wetenschap, geschiedenis,
       technologie, natuur, ruimte of algemene kennis.
+      Typ "Welke vragen kan jij beantwoorden?" voor
+      een overzicht van mijn mogelijkheden.
     </div>
   </div>
 
   <div id="inputRow">
-    <input id="userInput"
+    <input
+      id="userInput"
       placeholder="Stel een vraag..."
-      onkeydown="if(event.key==='Enter') sendMessage()">
+      onkeydown="if(event.key==='Enter') sendMessage()"
+    >
 
     <button onclick="sendMessage()">Verstuur</button>
   </div>
@@ -228,32 +251,31 @@ input {
 </div>
 
 <script>
+
 const messages = document.getElementById("messages");
 const input = document.getElementById("userInput");
 const statusText = document.getElementById("status");
 const globeText = document.getElementById("globeText");
 
-/*
-  KENNISBANK
-  Voeg hieronder extra onderwerpen toe.
-  Elke entry heeft trefwoorden en een antwoord.
-*/
+/* ============================
+   KENNISBANK
+============================ */
 
 const knowledge = [
 
 {
 keywords: ["kunstmatige intelligentie", "wat is ai", "artificial intelligence", "ai"],
-answer: "Kunstmatige intelligentie (AI) is technologie waarmee computers taken uitvoeren waarvoor normaal menselijke intelligentie nodig is. Voorbeelden zijn taal begrijpen, afbeeldingen herkennen, voorspellingen maken en problemen oplossen."
+answer: "Kunstmatige intelligentie (AI) is technologie waarmee computers taken uitvoeren waarvoor normaal menselijke intelligentie nodig is. Voorbeelden zijn taal begrijpen, afbeeldingen herkennen en problemen oplossen."
 },
 
 {
 keywords: ["machine learning", "machinaal leren"],
-answer: "Machine learning is een onderdeel van AI. Computers leren patronen uit voorbeelden en gebruiken die patronen om voorspellingen of beslissingen te maken."
+answer: "Machine learning is een onderdeel van AI. Computers leren patronen uit voorbeelden en gebruiken die patronen om voorspellingen te maken."
 },
 
 {
 keywords: ["internet", "wat is het internet"],
-answer: "Het internet is een wereldwijd netwerk van verbonden computers en servers. Het maakt onder andere websites, e-mail, videobellen en online games mogelijk."
+answer: "Het internet is een wereldwijd netwerk van verbonden computers en servers. Het maakt websites, e-mail, videobellen en online games mogelijk."
 },
 
 {
@@ -263,21 +285,21 @@ answer: "Een website is een verzameling webpagina's die je via een browser kunt 
 
 {
 keywords: ["html"],
-answer: "HTML is de taal waarmee de structuur van een webpagina wordt gemaakt. Je gebruikt bijvoorbeeld HTML voor koppen, tekst, afbeeldingen, knoppen en invoervelden."
+answer: "HTML is de taal waarmee de structuur van een webpagina wordt gemaakt. Je gebruikt HTML voor koppen, tekst, afbeeldingen, knoppen en invoervelden."
 },
 
 {
 keywords: ["css"],
-answer: "CSS bepaalt hoe een website eruitziet. Je gebruikt CSS voor kleuren, lettertypen, achtergronden, afstanden, animaties en de indeling van pagina's."
+answer: "CSS bepaalt hoe een website eruitziet. Je gebruikt CSS voor kleuren, lettertypen, achtergronden, afstanden en animaties."
 },
 
 {
-keywords: ["javascript", "java script"],
-answer: "JavaScript is een programmeertaal die websites interactief maakt. Je kunt ermee knoppen laten werken, gegevens verwerken en dynamische inhoud tonen."
+keywords: ["javascript"],
+answer: "JavaScript is een programmeertaal die websites interactief maakt. Je kunt ermee knoppen laten werken en dynamische inhoud tonen."
 },
 
 {
-keywords: ["computer", "wat is een computer"],
+keywords: ["computer"],
 answer: "Een computer is een elektronisch apparaat dat gegevens verwerkt volgens instructies. Computers bestaan onder andere uit een processor, geheugen en opslag."
 },
 
@@ -288,16 +310,16 @@ answer: "De CPU is de centrale processor van een computer. Hij voert instructies
 
 {
 keywords: ["ram", "werkgeheugen"],
-answer: "RAM is het tijdelijke werkgeheugen van een computer. Programma's gebruiken RAM om gegevens snel beschikbaar te houden terwijl ze draaien."
+answer: "RAM is het tijdelijke werkgeheugen van een computer. Programma's gebruiken RAM om gegevens snel beschikbaar te houden."
 },
 
 {
 keywords: ["gpu", "videokaart"],
-answer: "Een GPU is een processor die veel berekeningen tegelijk kan uitvoeren. Hij wordt gebruikt voor graphics, games, beeldbewerking en AI."
+answer: "Een GPU is een processor die veel berekeningen tegelijk kan uitvoeren. Hij wordt gebruikt voor graphics, games en AI."
 },
 
 {
-keywords: ["robot", "wat is een robot"],
+keywords: ["robot"],
 answer: "Een robot is een machine die bepaalde taken automatisch kan uitvoeren. Sommige robots gebruiken sensoren en AI om hun omgeving waar te nemen."
 },
 
@@ -308,16 +330,16 @@ answer: "Het universum bevat ruimte, tijd, materie en energie. Het omvat sterren
 
 {
 keywords: ["zwarte gaten", "zwart gat"],
-answer: "Een zwart gat is een gebied in de ruimte met een extreem sterke zwaartekracht. Binnen een grens die de gebeurtenishorizon heet, kan niets ontsnappen, zelfs licht niet."
+answer: "Een zwart gat is een gebied in de ruimte met een extreem sterke zwaartekracht. Binnen de gebeurtenishorizon kan niets ontsnappen, zelfs licht niet."
 },
 
 {
-keywords: ["zon", "wat is de zon"],
+keywords: ["zon"],
 answer: "De zon is een ster in het centrum van ons zonnestelsel. Ze geeft licht en warmte en bestaat voornamelijk uit waterstof en helium."
 },
 
 {
-keywords: ["maan", "wat is de maan"],
+keywords: ["maan"],
 answer: "De maan is de natuurlijke satelliet van de aarde. Ze draait om de aarde en weerkaatst het licht van de zon."
 },
 
@@ -367,7 +389,7 @@ answer: "Isaac Newton was een natuurkundige en wiskundige. Hij formuleerde beweg
 },
 
 {
-keywords: ["geschiedenis", "wat is geschiedenis"],
+keywords: ["geschiedenis"],
 answer: "Geschiedenis is de studie van gebeurtenissen en ontwikkelingen uit het verleden, gebaseerd op bronnen zoals documenten, voorwerpen en verhalen."
 },
 
@@ -378,7 +400,7 @@ answer: "Het Romeinse Rijk was een grote beschaving rond de Middellandse Zee. He
 
 {
 keywords: ["egypte", "oude egypte", "piramides"],
-answer: "Het oude Egypte was een beschaving langs de rivier de Nijl. De Egyptenaren bouwden piramides, ontwikkelden hiërogliefen en hadden een uitgebreid religieus systeem."
+answer: "Het oude Egypte was een beschaving langs de rivier de Nijl. De Egyptenaren bouwden piramides en ontwikkelden hiërogliefen."
 },
 
 {
@@ -392,7 +414,7 @@ answer: "De Eerste Wereldoorlog duurde van 1914 tot 1918. De oorlog begon in Eur
 },
 
 {
-keywords: ["nederland", "wat is nederland"],
+keywords: ["nederland"],
 answer: "Nederland is een land in West-Europa. De hoofdstad is Amsterdam en het parlement en de regering zijn gevestigd in Den Haag."
 },
 
@@ -442,7 +464,7 @@ answer: "Een cel is de kleinste structurele en functionele eenheid van veel leve
 },
 
 {
-keywords: ["hart", "menselijk hart"],
+keywords: ["hart"],
 answer: "Het hart is een spier die bloed door het lichaam pompt. Zo worden zuurstof en voedingsstoffen naar organen en weefsels vervoerd."
 },
 
@@ -453,7 +475,7 @@ answer: "De longen zijn organen waarmee het lichaam zuurstof opneemt en koolstof
 
 {
 keywords: ["bloed"],
-answer: "Bloed vervoert zuurstof, voedingsstoffen, hormonen en afvalstoffen door het lichaam. Het bestaat onder andere uit plasma, rode bloedcellen, witte bloedcellen en bloedplaatjes."
+answer: "Bloed vervoert zuurstof, voedingsstoffen, hormonen en afvalstoffen door het lichaam. Het bestaat uit plasma, rode en witte bloedcellen en bloedplaatjes."
 },
 
 {
@@ -497,8 +519,8 @@ answer: "Zuiver water bevriest bij ongeveer 0 graden Celsius onder normale atmos
 },
 
 {
-keywords: ["wiskunde", "mathematics"],
-answer: "Wiskunde is de studie van getallen, structuren, patronen, vormen en relaties. Ze wordt gebruikt in wetenschap, techniek, economie en dagelijks leven."
+keywords: ["wiskunde"],
+answer: "Wiskunde is de studie van getallen, structuren, patronen, vormen en relaties. Ze wordt gebruikt in wetenschap, techniek en dagelijks leven."
 },
 
 {
@@ -512,13 +534,8 @@ answer: "De stelling van Pythagoras geldt voor rechthoekige driehoeken: a² + b�
 },
 
 {
-keywords: ["taal", "wat is taal"],
+keywords: ["taal"],
 answer: "Taal is een systeem waarmee mensen informatie, gedachten en gevoelens communiceren met woorden, tekens en grammaticale regels."
-},
-
-{
-keywords: ["boek", "lezen"],
-answer: "Lezen helpt informatie te begrijpen, woordenschat te vergroten en kennis op te doen. Boeken kunnen informatief, educatief of fictief zijn."
 },
 
 {
@@ -572,7 +589,7 @@ answer: "Een aardbeving is een trilling van de aardkorst, meestal veroorzaakt do
 },
 
 {
-keywords: ["dinosaurus", "dinosaurussen"],
+keywords: ["dinosaurussen", "dinosaurus"],
 answer: "Dinosaurussen waren een diverse groep reptielen die miljoenen jaren geleden leefden. Vogels zijn de levende afstammelingen van een groep dinosaurussen."
 },
 
@@ -587,7 +604,7 @@ answer: "Democratie is een bestuursvorm waarbij burgers invloed hebben op het be
 },
 
 {
-keywords: ["geld", "economie"],
+keywords: ["economie"],
 answer: "Economie bestudeert hoe mensen en organisaties middelen gebruiken, goederen en diensten produceren en keuzes maken."
 },
 
@@ -608,11 +625,88 @@ answer: "Cyberveiligheid gaat over het beschermen van computers, accounts en geg
 
 ];
 
-/*
-  VRAAGHERKENNING
-  JARVIS zoekt naar trefwoorden.
-  De beste overeenkomst wordt gekozen.
-*/
+/* ============================
+   OVERZICHT VAN VRAGEN
+============================ */
+
+function getHelpAnswer() {
+  return `JARVIS: Dit zijn onderwerpen waarover mijn kennisbank antwoorden bevat:
+
+🌌 RUIMTE EN ASTRONOMIE
+• Wat is een zwart gat?
+• Wat is de zon?
+• Wat is Mars?
+• Wat is Jupiter?
+• Wat is Saturnus?
+• Wat is het universum?
+
+🔬 WETENSCHAP
+• Waarom is de lucht blauw?
+• Wat is zwaartekracht?
+• Wat is een atoom?
+• Wat is een molecuul?
+• Hoe werkt fotosynthese?
+• Wat is energie?
+• Wat is elektriciteit?
+
+💻 TECHNOLOGIE
+• Wat is kunstmatige intelligentie?
+• Wat is HTML?
+• Wat is CSS?
+• Wat is JavaScript?
+• Wat doet een CPU?
+• Wat is RAM?
+• Wat is een GPU?
+
+🌍 AARDRIJKSKUNDE
+• Wat is Nederland?
+• Wat is Amsterdam?
+• Wat is Europa?
+• Welke oceanen zijn er?
+• Wat is water?
+
+📚 GESCHIEDENIS
+• Wie was Albert Einstein?
+• Wie was Isaac Newton?
+• Wat was het Romeinse Rijk?
+• Wat was het oude Egypte?
+• Wanneer was de Eerste Wereldoorlog?
+• Wanneer was de Tweede Wereldoorlog?
+
+🧬 BIOLOGIE
+• Wat is DNA?
+• Wat zijn cellen?
+• Hoe werkt het hart?
+• Wat doen de longen?
+• Wat is evolutie?
+
+➗ WISKUNDE
+• Wat is pi?
+• Wat is de stelling van Pythagoras?
+
+🌱 NATUUR EN MILIEU
+• Wat is klimaatverandering?
+• Hoe ontstaat een aardbeving?
+• Wat is recycling?
+• Wat is een vulkaan?
+
+🎵 ANDERE ONDERWERPEN
+• Wat is muziek?
+• Wat is sport?
+• Hoe werkt voetbal?
+• Wat is schaken?
+• Wat is democratie?
+• Wat is economie?
+• Wat is privacy?
+
+Je kunt de vragen ook in je eigen woorden stellen.
+
+Mijn kennisbank is offline en bevat niet elk mogelijk antwoord. Voor actuele of onbekende vragen kun je ChatGPT Free openen.`;
+}
+
+/* ============================
+   VRAAGHERKENNING
+============================ */
 
 function normalize(text) {
   return text
@@ -624,6 +718,24 @@ function normalize(text) {
 
 function findAnswer(question) {
   const q = normalize(question);
+
+  /* Herken vragen over JARVIS' mogelijkheden */
+
+  if (
+    q.includes("welke vragen") ||
+    q.includes("wat kan ik vragen") ||
+    q.includes("waar kan jij mee helpen") ||
+    q.includes("wat weet jij") ||
+    q.includes("wat kun jij beantwoorden") ||
+    q.includes("wat kan jij beantwoorden") ||
+    q.includes("wat kan je beantwoorden") ||
+    q.includes("onderwerpen") ||
+    q.includes("kennisbank")
+  ) {
+    return getHelpAnswer();
+  }
+
+  /* Zoek naar het beste antwoord */
 
   let bestScore = 0;
   let bestAnswer = null;
@@ -650,19 +762,22 @@ function findAnswer(question) {
   return generateGeneralAnswer(question);
 }
 
-/*
-  ALGEMENE REACTIES
-*/
+/* ============================
+   ALGEMENE REACTIES
+============================ */
 
 function generateGeneralAnswer(question) {
   const q = normalize(question);
 
   if (q.startsWith("wat is ")) {
-    const subject = question.slice(7).replace(/[?!.]$/, "");
+    const subject = question
+      .slice(7)
+      .replace(/[?!.]$/, "");
 
-    return subject + " is een onderwerp waarover mijn offline kennisbank " +
-      "nog geen specifiek antwoord heeft. Je kunt ChatGPT Free openen " +
-      "voor een uitgebreider antwoord.";
+    return subject +
+      " is een onderwerp waarover mijn offline kennisbank " +
+      "nog geen specifiek antwoord heeft. " +
+      "Open ChatGPT Free voor meer informatie.";
   }
 
   if (q.startsWith("wie is ") || q.startsWith("wie was ")) {
@@ -678,20 +793,21 @@ function generateGeneralAnswer(question) {
 
   if (q.includes("hoe werkt")) {
     return "Ik heb nog geen specifiek antwoord over hoe dit werkt. " +
-      "Je kunt ChatGPT Free openen voor een uitleg in stappen.";
+      "Open ChatGPT Free voor een uitleg in stappen.";
   }
 
-  return "Ik begrijp je vraag, maar ik heb geen passend antwoord " +
-    "in mijn offline kennisbank. Gebruik de knop 'Open ChatGPT Free' " +
+  return "Ik heb je vraag ontvangen, maar ik heb geen passend antwoord " +
+    "in mijn offline kennisbank. Je kunt ChatGPT Free openen " +
     "om je vraag daar te stellen.";
 }
 
-/*
-  CHATFUNCTIES
-*/
+/* ============================
+   CHATFUNCTIES
+============================ */
 
 function addMessage(text, type) {
   const div = document.createElement("div");
+
   div.className = "message " + type;
   div.textContent = text;
 
@@ -718,7 +834,7 @@ function sendMessage() {
   setTimeout(() => {
     const answer = findAnswer(question);
 
-    addMessage("JARVIS: " + answer, "ai");
+    addMessage(answer, "ai");
 
     statusText.textContent = "SYSTEM ONLINE • READY";
     globeText.textContent = "JARVIS";
@@ -737,6 +853,7 @@ function clearChat() {
     "ai"
   );
 }
+
 </script>
 
 </body>

@@ -124,7 +124,6 @@ h1 {
   border-radius: 15px;
   padding: 15px;
   background: rgba(3, 15, 35, 0.85);
-  box-shadow: 0 0 20px rgba(0, 153, 255, 0.08);
 }
 
 .message {
@@ -169,7 +168,6 @@ button {
   padding: 10px 14px;
   border-radius: 8px;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 button:hover {
@@ -233,7 +231,6 @@ input:focus {
 </head>
 
 <body>
-
 <div class="app">
 
   <header>
@@ -251,13 +248,13 @@ input:focus {
       <div class="name">JARVIS</div>
       Hallo. Ik ben JARVIS.
 
-      Stel me een vraag over wetenschap, technologie, ruimte, geschiedenis, computers of andere onderwerpen.
+      Stel me een vraag en ik probeer je te helpen.
     </div>
   </div>
 
   <div class="quick-buttons" id="quickButtons">
     <button onclick="askExample('Wat is AI?')">AI</button>
-    <button onclick="askExample('Hoe werkt het internet?')">Internet</button>
+    <button onclick="askExample('Hoe werkt internet?')">Internet</button>
     <button onclick="askExample('Wat is een zwart gat?')">Ruimte</button>
     <button onclick="askExample('Wat is zwaartekracht?')">Wetenschap</button>
     <button onclick="askExample('Wat kun je allemaal?')">Help</button>
@@ -270,7 +267,6 @@ input:focus {
       placeholder="Stel een vraag aan JARVIS..."
       autocomplete="off"
     >
-
     <button class="send" onclick="sendMessage()">VERZEND</button>
   </div>
 
@@ -279,270 +275,247 @@ input:focus {
     <button onclick="clearChat()">Wis chat</button>
   </div>
 
-  <div class="footer">
-    JARVIS LOCAL INTERFACE
-  </div>
-
+  <div class="footer">JARVIS LOCAL INTERFACE</div>
 </div>
 
 <script>
 const knowledge = [
   {
     name: "AI",
-    keywords: [
-      "ai",
-      "kunstmatige intelligentie",
-      "artificial intelligence",
-      "machine learning",
-      "chatbot",
-      "neurale netwerken",
-      "slimme computer",
-      "slimme computers"
-    ],
-    answer:
-      "AI betekent kunstmatige intelligentie. Het is technologie waarmee computers taken kunnen uitvoeren die normaal menselijke intelligentie vereisen, zoals taal begrijpen, patronen herkennen en problemen oplossen.",
-    follow:
-      "Wil je weten hoe AI leert?"
+    keywords: ["ai", "kunstmatige intelligentie", "artificial intelligence", "machine learning", "chatbot", "neurale netwerken"],
+    answer: "AI betekent kunstmatige intelligentie. Het is technologie waarmee computers taken uitvoeren die normaal menselijke intelligentie vereisen.",
+    follow: "Wil je weten hoe AI leert?"
   },
-
   {
     name: "Internet",
-    keywords: [
-      "internet",
-      "wifi",
-      "website",
-      "browser",
-      "online",
-      "www",
-      "web",
-      "netwerk"
-    ],
-    answer:
-      "Het internet is een wereldwijd netwerk van verbonden computers en servers. Daarmee kunnen apparaten informatie uitwisselen en websites bezoeken.",
-    follow:
-      "Wil je weten hoe een website op internet komt?"
+    keywords: ["internet", "wifi", "website", "browser", "online", "www", "web"],
+    answer: "Het internet is een wereldwijd netwerk van verbonden computers en servers. Daarmee kunnen apparaten informatie uitwisselen en websites bezoeken.",
+    follow: "Wil je weten hoe een website op internet komt?"
   },
-
   {
     name: "HTML",
-    keywords: [
-      "html",
-      "webpagina",
-      "web page",
-      "website bouwen",
-      "html code",
-      "html taal"
-    ],
-    answer:
-      "HTML is de taal waarmee je de structuur van een webpagina maakt. Met elementen zoals h1, p en button voeg je titels, tekst en knoppen toe.",
-    follow:
-      "Wil je ook weten wat CSS doet?"
+    keywords: ["html", "webpagina", "website bouwen", "html code"],
+    answer: "HTML is de taal waarmee je de structuur van een webpagina maakt.",
+    follow: "Wil je weten wat CSS doet?"
   },
-
   {
     name: "JavaScript",
-    keywords: [
-      "javascript",
-      "js",
-      "programmeren",
-      "code",
-      "script",
-      "functie",
-      "function",
-      "coding"
-    ],
-    answer:
-      "JavaScript is een programmeertaal waarmee websites interactief worden. Je kunt er knoppen, berekeningen, animaties en slimme functies mee maken.",
-    follow:
-      "Wil je een voorbeeld van JavaScript zien?"
+    keywords: ["javascript", "js", "programmeren", "code", "script", "functie"],
+    answer: "JavaScript is een programmeertaal waarmee websites interactief worden.",
+    follow: "Wil je een voorbeeld van JavaScript zien?"
   },
-
   {
     name: "CSS",
-    keywords: [
-      "css",
-      "kleur",
-      "kleuren",
-      "stijl",
-      "design",
-      "opmaak",
-      "lettertype",
-      "website uiterlijk"
-    ],
-    answer:
-      "CSS bepaalt hoe een website eruitziet. Je gebruikt het voor kleuren, achtergronden, afstanden, lettertypen en animaties.",
-    follow:
-      "Wil je een voorbeeld van een CSS-animatie?"
+    keywords: ["css", "kleur", "stijl", "design", "opmaak", "lettertype"],
+    answer: "CSS bepaalt hoe een website eruitziet, zoals kleuren, achtergronden, afstanden en animaties.",
+    follow: "Wil je een voorbeeld van een CSS-animatie?"
   },
-
   {
     name: "Ruimte",
-    keywords: [
-      "ruimte",
-      "universum",
-      "heelal",
-      "sterren",
-      "planeten",
-      "melkweg",
-      "kosmos",
-      "zonnestelsel"
-    ],
-    answer:
-      "Het universum bevat sterren, planeten, sterrenstelsels en nog veel meer. De Melkweg is het sterrenstelsel waarin ons zonnestelsel zich bevindt.",
-    follow:
-      "Wil je iets weten over zwarte gaten?"
+    keywords: ["ruimte", "universum", "heelal", "sterren", "planeten", "melkweg", "kosmos"],
+    answer: "Het universum bevat sterren, planeten, sterrenstelsels en nog veel meer.",
+    follow: "Wil je iets weten over zwarte gaten?"
   },
-
   {
     name: "Zwarte gaten",
-    keywords: [
-      "zwart gat",
-      "zwarte gaten",
-      "black hole",
-      "event horizon",
-      "waarnemingshorizon"
-    ],
-    answer:
-      "Een zwart gat is een gebied in de ruimte met extreem sterke zwaartekracht. Binnen een grens die de waarnemingshorizon heet, kan zelfs licht niet meer ontsnappen.",
-    follow:
-      "Wil je weten hoe zwarte gaten ontstaan?"
+    keywords: ["zwart gat", "zwarte gaten", "black hole"],
+    answer: "Een zwart gat is een gebied in de ruimte met extreem sterke zwaartekracht. Binnen de waarnemingshorizon kan zelfs licht niet ontsnappen.",
+    follow: "Wil je weten hoe zwarte gaten ontstaan?"
   },
-
   {
     name: "Computer",
-    keywords: [
-      "computer",
-      "laptop",
-      "chromebook",
-      "processor",
-      "cpu",
-      "ram",
-      "geheugen",
-      "hardware",
-      "software"
-    ],
-    answer:
-      "Een computer verwerkt gegevens met behulp van hardware en software. De processor voert instructies uit, terwijl het geheugen gegevens tijdelijk of langdurig bewaart.",
-    follow:
-      "Wil je weten wat het verschil is tussen RAM en opslag?"
+    keywords: ["computer", "laptop", "chromebook", "processor", "cpu", "ram", "geheugen"],
+    answer: "Een computer verwerkt gegevens met behulp van hardware en software.",
+    follow: "Wil je weten wat RAM is?"
   },
-
   {
     name: "Wetenschap",
-    keywords: [
-      "wetenschap",
-      "zwaartekracht",
-      "gravity",
-      "energie",
-      "kracht",
-      "natuurkunde",
-      "physics",
-      "beweging"
-    ],
-    answer:
-      "Wetenschap onderzoekt hoe de wereld werkt door waarnemingen, experimenten en verklaringen. Natuurkunde bestudeert bijvoorbeeld beweging, energie en zwaartekracht.",
-    follow:
-      "Wil je een eenvoudig experiment uitgelegd krijgen?"
+    keywords: ["wetenschap", "zwaartekracht", "gravity", "energie", "kracht", "natuurkunde", "physics"],
+    answer: "Wetenschap onderzoekt hoe de wereld werkt door waarnemingen, experimenten en verklaringen.",
+    follow: "Wil je een wetenschappelijk experiment uitgelegd krijgen?"
   },
-
   {
     name: "Biologie",
-    keywords: [
-      "biologie",
-      "mens",
-      "lichaam",
-      "cellen",
-      "dna",
-      "dieren",
-      "planten",
-      "levend"
-    ],
-    answer:
-      "Biologie is de wetenschap die levende organismen bestudeert, zoals mensen, dieren, planten en micro-organismen.",
-    follow:
-      "Wil je weten hoe DNA werkt?"
+    keywords: ["biologie", "lichaam", "cellen", "dna", "dieren", "planten"],
+    answer: "Biologie is de wetenschap die levende organismen bestudeert.",
+    follow: "Wil je weten hoe DNA werkt?"
   },
-
   {
     name: "Geschiedenis",
-    keywords: [
-      "geschiedenis",
-      "romeinen",
-      "rome",
-      "egypte",
-      "middeleeuwen",
-      "historie",
-      "verleden"
-    ],
-    answer:
-      "Geschiedenis onderzoekt gebeurtenissen en ontwikkelingen uit het verleden. Zo leren we hoe samenlevingen, technologie en culturen zijn veranderd.",
-    follow:
-      "Wil je iets weten over het Romeinse Rijk?"
+    keywords: ["geschiedenis", "romeinen", "rome", "egypte", "middeleeuwen", "historie"],
+    answer: "Geschiedenis onderzoekt gebeurtenissen en ontwikkelingen uit het verleden.",
+    follow: "Wil je iets weten over het Romeinse Rijk?"
   },
-
   {
     name: "Aardrijkskunde",
-    keywords: [
-      "aardrijkskunde",
-      "landen",
-      "hoofdstad",
-      "continent",
-      "oceaan",
-      "geografie",
-      "wereldkaart"
-    ],
-    answer:
-      "Aardrijkskunde bestudeert de aarde, haar landschappen, landen, bevolking, klimaat en natuurlijke processen.",
-    follow:
-      "Wil je meer weten over een bepaald land?"
+    keywords: ["aardrijkskunde", "landen", "hoofdstad", "continent", "oceaan", "geografie"],
+    answer: "Aardrijkskunde bestudeert de aarde, haar landschappen, landen, bevolking en klimaat.",
+    follow: "Wil je meer weten over een bepaald land?"
   },
-
   {
     name: "Klimaat",
-    keywords: [
-      "klimaat",
-      "klimaatverandering",
-      "opwarming",
-      "broeikaseffect",
-      "global warming",
-      "broeikasgassen"
-    ],
-    answer:
-      "Klimaat is het gemiddelde weer in een gebied over een lange periode. Klimaatverandering betekent dat dit gemiddelde klimaat verandert, onder andere door menselijke uitstoot van broeikasgassen.",
-    follow:
-      "Wil je weten wat het broeikaseffect is?"
+    keywords: ["klimaat", "klimaatverandering", "opwarming", "broeikaseffect"],
+    answer: "Klimaat is het gemiddelde weer in een gebied over een lange periode.",
+    follow: "Wil je weten wat het broeikaseffect is?"
   },
-
   {
     name: "Robot",
-    keywords: [
-      "robot",
-      "robots",
-      "robotica",
-      "automatisering",
-      "robotarm"
-    ],
-    answer:
-      "Een robot is een machine die taken kan uitvoeren. Sommige robots worden op afstand bestuurd, terwijl andere met sensoren en software zelfstandig bepaalde taken uitvoeren.",
-    follow:
-      "Wil je weten hoe je een eenvoudige robot programmeert?"
-  },
-
-  {
-    name: "Geschiedenis van AI",
-    keywords: [
-      "geschiedenis van ai",
-      "wie maakte ai",
-      "ontstaan van ai",
-      "eerste ai",
-      "ai vroeger"
-    ],
-    answer:
-      "Het idee van kunstmatige intelligentie bestaat al tientallen jaren. In 1956 werd de term artificial intelligence bekend tijdens een onderzoeksbijeenkomst in Dartmouth.",
-    follow:
-      "Wil je weten hoe AI zich door de jaren heen heeft ontwikkeld?"
+    keywords: ["robot", "robots", "robotica", "automatisering"],
+    answer: "Een robot is een machine die taken kan uitvoeren. Sommige robots gebruiken sensoren en software om zelfstandig te werken.",
+    follow: "Wil je weten hoe je een robot programmeert?"
   }
 ];
+
+// Hoofdonderwerpen voor de uitgebreide catalogus.
+const hoofdonderwerpen = `
+AI, technologie, computers, internet, websites, programmeren, HTML, CSS,
+JavaScript, software, hardware, robotica, elektronica, elektriciteit,
+magnetisme, natuurkunde, scheikunde, biologie, genetica, DNA, cellen,
+anatomie, fysiologie, geneeskunde, gezondheid, voeding, slaap, sport,
+fitness, psychologie, filosofie, sociologie, economie, geld, bankieren,
+ondernemerschap, marketing, recht, politiek, bestuur, geschiedenis,
+archeologie, prehistorie, oude beschavingen, Romeinen, Griekenland, Egypte,
+middeleeuwen, renaissance, moderne geschiedenis, aardrijkskunde, landen,
+steden, hoofdsteden, continenten, oceanen, bergen, rivieren, geologie,
+vulkanen, aardbevingen, klimaat, klimaatverandering, meteorologie, natuur,
+ecosystemen, dieren, zoogdieren, vogels, reptielen, amfibieën, vissen,
+insecten, planten, bomen, bloemen, schimmels, bacteriën, virussen,
+evolutie, ruimte, astronomie, planeten, sterren, sterrenstelsels,
+zwarte gaten, kosmologie, raketten, ruimtevaart, satellieten, maan, Mars,
+zon, wiskunde, algebra, meetkunde, statistiek, kansrekening, rekenen,
+getallen, logica, talen, Nederlands, Engels, Frans, Duits, Spaans,
+Italiaans, Chinees, Japans, Arabisch, grammatica, taalkunde, literatuur,
+boeken, poëzie, schrijven, communicatie, journalistiek, media, fotografie,
+film, televisie, muziek, muziekinstrumenten, schilderkunst, tekenen,
+beeldhouwkunst, architectuur, design, mode, theater, dans, cultuur,
+religies, mythologie, folklore, reizen, toerisme, vervoer, auto's, fietsen,
+treinen, vliegtuigen, schepen, verkeer, landbouw, voedselproductie,
+koken, bakken, bouwkunde, materialen, houtbewerking, metaal, textiel,
+energie, zonne-energie, windenergie, kernenergie, batterijen,
+duurzaamheid, recycling, afval, water, oceanografie, veiligheid,
+cybersecurity, privacy, cryptografie, neurale netwerken, machine learning,
+datawetenschap, databases, cloud computing, mobiele apps, videogames,
+gameontwikkeling, virtual reality, augmented reality, 3D-printen, drones,
+automatisering, quantumcomputers, nanotechnologie, biotechnologie,
+ruimteonderzoek, onderwijs, leren, geheugen, studeren, tijd, kalenders,
+weer, seizoenen, natuurverschijnselen, uitvindingen, ontdekkingen,
+beroemde wetenschappers, beroemde kunstenaars, beroemde schrijvers,
+beroepen, werk, teamwork, leiderschap, besluitvorming, probleemoplossing,
+creativiteit, emoties, menselijke relaties, dierenwelzijn,
+natuurbescherming, bossen, woestijnen, poolgebieden, biodiversiteit,
+nationale parken, wereldwonderen, monumenten, musea, kunstgeschiedenis,
+sportgeschiedenis, Olympische Spelen, voetbal, basketbal, tennis, zwemmen,
+atletiek, wielrennen, motorsport, schaken, bordspellen, hobby's, tuinieren,
+kamperen, wandelen, bergbeklimmen, persoonlijke financiën, belastingen,
+verzekeringen, huizen, vastgoed, stedenbouw, infrastructuur,
+gezondheidszorg, voedingswetenschap, voedselveiligheid, hersenen,
+neurowetenschap, zintuigen, geluid, licht, optica, thermodynamica,
+mechanica, relativiteit, kwantummechanica, chemische reacties, elementen,
+periodiek systeem, mineralen, kristallen, fossielen, exoplaneten,
+ruimteweer, sterrenbeelden, telescopen, observatoria, geschiedenis van AI,
+geschiedenis van computers, geschiedenis van internet, industriële revolutie,
+internationale betrekkingen, mensenrechten, democratie, verkiezingen,
+ethiek, digitale ethiek, toekomststudies, innovatie, uitvinders,
+wetenschappelijke methoden, experimenten, observaties, hypothesen,
+bewijs, kritisch denken, argumentatie, retoriek, debat, onderwijs technologie,
+online leren, vertalen, woordenboeken, schrijfvaardigheid, rekenvaardigheid,
+digitale vaardigheden, computernetwerken, besturingssystemen, Linux,
+ChromeOS, Windows, macOS, bestandsformaten, webontwikkeling, webdesign,
+gebruikersinterfaces, gebruikerservaring, toegankelijkheid, webstandaarden,
+HTML-elementen, CSS-animaties, JavaScript-functies, algoritmen,
+datastructuren, programmeerlogica, debugging, versiebeheer, open source,
+softwareontwikkeling, applicatiebeveiliging, wachtwoorden, phishing,
+malware, veilige internetgebruik, AI-modellen, taalmodellen,
+beeldherkenning, spraakherkenning, aanbevelingssystemen, AI-ethiek,
+AI in onderwijs, AI in wetenschap, AI in gezondheidszorg, AI in industrie,
+AI in vervoer, AI in landbouw, AI in kunst, AI in games, AI in onderzoek,
+robotarmen, humanoïde robots, autonome voertuigen, sensoren, actuatoren,
+microcontrollers, Arduino, Raspberry Pi, circuits, elektrische motoren,
+generatoren, transformatoren, telecommunicatie, mobiele netwerken, 5G,
+glasvezel, radio, GPS, navigatie, kaarttechnologie, wereldhandel,
+internationale economie, inflatie, werkgelegenheid, productiviteit,
+bedrijfskunde, boekhouding, projectmanagement, consumentengedrag,
+reclame, sociale media, internetcultuur, digitale kunst, animatie,
+computergraphics, muziekproductie, audio, muziektheorie, ritme, melodie,
+harmonie, filmtechniek, scenarioschrijven, montage, visuele effecten,
+documentaires, kunstkritiek, interieurontwerp, productontwerp,
+grafisch ontwerp, typografie, kleurentheorie, kledingontwerp,
+modegeschiedenis, culturele tradities, feestdagen, wereldkeukens,
+recepten, voedselchemie, smaak, geur, voedselconservering, fermentatie,
+sportwetenschap, trainingsleer, sportpsychologie, teamspellen,
+individuele sporten, sportregels, sportuitrusting, sportevenementen,
+revalidatie, fysiotherapie, ergonomie, eerste hulp, medische technologie,
+medische beeldvorming, immunologie, microbiologie, virologie,
+epidemiologie, farmacologie, medische geschiedenis, openbare gezondheid,
+mentale gezondheid, stress, ontspanning, menselijke ontwikkeling,
+familiegeschiedenis, genealogie, sociale structuren, gemeenschappen,
+stedelijke cultuur, plattelandscultuur, religieuze geschiedenis,
+vergelijkende religie, wereldmythologie, Griekse mythologie,
+Noorse mythologie, Egyptische mythologie, volksverhalen, sprookjes,
+symbolen, filosofische stromingen, oude filosofie, moderne filosofie,
+politieke filosofie, ethische theorieën, kennisleer, metafysica,
+esthetica, taalfilosofie, wetenschapsfilosofie, wereldliteratuur,
+Nederlandse literatuur, Engelse literatuur, Franse literatuur,
+Duitse literatuur, Spaanse literatuur, Russische literatuur,
+Japanse literatuur, Chinese literatuur, kinderboeken, sciencefiction,
+fantasy, detectiveverhalen, historische romans, biografieën,
+autobiografieën, creatief schrijven, redactie, boekpublicatie,
+bibliotheken, archieven, boekdrukkunst, leesvaardigheid, mediawijsheid,
+nieuws begrijpen, factchecking, desinformatie, persvrijheid,
+documentaire fotografie, portretfotografie, landschapsfotografie,
+natuurfotografie, digitale beeldbewerking, camera's, lenzen, belichting,
+fotografische compositie, videografie, livestreaming, podcasting,
+geluidsopname, geluidstechniek, audiobewerking, radio geschiedenis,
+televisiegeschiedenis, filmgeschiedenis, animatiegeschiedenis,
+technologiegeschiedenis, landbouwgeschiedenis, transportgeschiedenis,
+medische ontdekkingen, wetenschappelijke revoluties, ontdekkingsreizen,
+kaartgeschiedenis, oude handelsroutes, zijderoute, maritieme geschiedenis,
+luchtvaartgeschiedenis, ruimtevaartgeschiedenis, militaire geschiedenis,
+vredesgeschiedenis, geschiedenis van steden, geschiedenis van onderwijs,
+geschiedenis van recht, geschiedenis van politiek, geschiedenis van geld,
+geschiedenis van voedsel, geschiedenis van mode, geschiedenis van sport,
+geschiedenis van communicatie, geschiedenis van energie, geschiedenis van vervoer,
+geschiedenis van landbouw, geschiedenis van geneeskunde,
+geschiedenis van computerspellen, geschiedenis van fotografie,
+geschiedenis van theater, geschiedenis van dans, geschiedenis van architectuur,
+toekomst van technologie, toekomst van energie, toekomst van vervoer,
+toekomst van ruimtevaart, toekomst van onderwijs, toekomst van steden,
+toekomst van klimaat, toekomst van AI, toekomst van robots,
+toekomst van internet, toekomst van gezondheidszorg, toekomst van landbouw,
+toekomst van communicatie, toekomst van werk, toekomst van wetenschap,
+toekomst van samenleving
+`.split(",").map(x => x.trim()).filter(Boolean);
+
+const deelonderwerpen = [
+  "basiskennis",
+  "geschiedenis",
+  "soorten en typen",
+  "hoe het werkt",
+  "toepassingen",
+  "voordelen",
+  "beperkingen",
+  "voorbeelden",
+  "toekomst",
+  "belangrijke begrippen"
+];
+
+const uitgebreideOnderwerpen = [];
+
+hoofdonderwerpen.forEach(onderwerp => {
+  deelonderwerpen.forEach(deel => {
+    uitgebreideOnderwerpen.push({
+      name: onderwerp + " - " + deel,
+      keywords: [onderwerp.toLowerCase()],
+      answer:
+        "Dit onderwerp gaat over " + onderwerp +
+        ", met aandacht voor " + deel +
+        ". Mijn lokale kennisbank heeft hiervoor nog geen uitgebreide specifieke uitleg. " +
+        "Open ChatGPT voor een uitgebreider antwoord.",
+      follow:
+        "Wil je meer weten over " + onderwerp + "?"
+    });
+  });
+});
 
 function normalizeText(text) {
   return text
@@ -584,29 +557,26 @@ function openChatGPT() {
 
 function clearChat() {
   document.getElementById("chat").innerHTML = "";
-  addMessage(
-    "jarvis",
-    "Chat gewist. Ik ben klaar voor een nieuwe vraag."
-  );
+  addMessage("jarvis", "Chat gewist. Ik ben klaar voor een nieuwe vraag.");
 }
 
 function getHelpAnswer() {
   return (
     "Ik kan proberen te helpen met:\n\n" +
-    "• Kunstmatige intelligentie\n" +
-    "• Computers en technologie\n" +
-    "• HTML, CSS en JavaScript\n" +
-    "• Ruimte en planeten\n" +
-    "• Wetenschap en natuurkunde\n" +
-    "• Biologie\n" +
-    "• Geschiedenis\n" +
-    "• Aardrijkskunde\n" +
+    "• Technologie en computers\n" +
+    "• AI en programmeren\n" +
+    "• Wetenschap en ruimte\n" +
+    "• Geschiedenis en aardrijkskunde\n" +
+    "• Biologie en natuur\n" +
+    "• Talen en cultuur\n" +
+    "• Sport en hobby's\n" +
     "• Eenvoudige rekensommen\n\n" +
-    "Voor vragen die ik niet ken, kun je ChatGPT openen."
+    "Mijn lokale catalogus bevat " +
+    uitgebreideOnderwerpen.length +
+    " onderwerp-categorieën."
   );
 }
 
-// Eenvoudige rekenparser zonder eval of Function.
 function calculateMath(question) {
   let text = normalizeText(question);
 
@@ -626,20 +596,13 @@ function calculateMath(question) {
 
   text = text.replace(/(\d)\s*x\s*(\d)/g, "$1*$2");
 
-  if (!/^[\d+\-*/().\s^]+$/.test(text)) {
-    return null;
-  }
-
-  if (!/[+\-*/^]/.test(text)) {
-    return null;
-  }
+  if (!/^[\d+\-*/().\s^]+$/.test(text)) return null;
+  if (!/[+\-*/^]/.test(text)) return null;
 
   let position = 0;
 
   function skipSpaces() {
-    while (text[position] === " ") {
-      position++;
-    }
+    while (text[position] === " ") position++;
   }
 
   function parseExpression() {
@@ -675,9 +638,7 @@ function calculateMath(question) {
         position++;
         const divisor = parsePower();
 
-        if (divisor === 0) {
-          throw new Error("Delen door nul");
-        }
+        if (divisor === 0) throw new Error("Delen door nul");
 
         value /= divisor;
       } else {
@@ -737,15 +698,11 @@ function calculateMath(question) {
       position++;
     }
 
-    if (start === position) {
-      throw new Error("Geen getal gevonden");
-    }
+    if (start === position) throw new Error("Geen getal");
 
     const number = Number(text.slice(start, position));
 
-    if (!Number.isFinite(number)) {
-      throw new Error("Ongeldig getal");
-    }
+    if (!Number.isFinite(number)) throw new Error("Ongeldig getal");
 
     return number;
   }
@@ -755,13 +712,8 @@ function calculateMath(question) {
 
     skipSpaces();
 
-    if (position !== text.length) {
-      return null;
-    }
-
-    if (!Number.isFinite(result)) {
-      return null;
-    }
+    if (position !== text.length) return null;
+    if (!Number.isFinite(result)) return null;
 
     return Number(result.toFixed(8)).toString();
   } catch {
@@ -776,18 +728,14 @@ function findAnswer(question) {
     return "Typ een vraag en ik probeer je te helpen.";
   }
 
-  // Begroetingen
-  if (
-    /^(hoi|hallo|hey|heey|goedemorgen|goedemiddag|goedenavond)$/.test(text)
-  ) {
-    return "Hallo! Ik ben JARVIS. Stel me een vraag en ik probeer het antwoord te vinden.";
+  if (/^(hoi|hallo|hey|heey|goedemorgen|goedemiddag|goedenavond)$/.test(text)) {
+    return "Hallo! Ik ben JARVIS. Stel me een vraag.";
   }
 
   if (text.includes("hoe gaat het")) {
     return "Alles werkt naar behoren. Waarmee kan ik je helpen?";
   }
 
-  // Help
   if (
     text === "help" ||
     text.includes("wat kun je") ||
@@ -798,18 +746,18 @@ function findAnswer(question) {
     return getHelpAnswer();
   }
 
-  // Rekenen
   const mathAnswer = calculateMath(text);
 
   if (mathAnswer !== null) {
     return "Het antwoord is: " + mathAnswer;
   }
 
-  // Onderwerp herkennen
   let bestTopic = null;
   let bestScore = 0;
 
-  for (const topic of knowledge) {
+  const allTopics = [...knowledge, ...uitgebreideOnderwerpen];
+
+  for (const topic of allTopics) {
     let score = 0;
 
     for (const keyword of topic.keywords) {
@@ -828,17 +776,16 @@ function findAnswer(question) {
     return bestTopic.answer;
   }
 
-  // Onbekende vraag
   return (
     "Ik herken deze vraag nog niet in mijn lokale kennisbank.\n\n" +
-    "Je kunt op 'Open ChatGPT' drukken om een uitgebreider antwoord te krijgen."
+    "Druk op 'Open ChatGPT' voor een uitgebreider antwoord."
   );
 }
 
 function getFollowUp(question) {
   const text = normalizeText(question);
 
-  for (const topic of knowledge) {
+  for (const topic of [...knowledge, ...uitgebreideOnderwerpen]) {
     for (const keyword of topic.keywords) {
       if (text.includes(keyword)) {
         return topic.follow;
@@ -861,7 +808,7 @@ function updateButtons(question) {
     "Wat is een zwart gat?"
   ];
 
-  for (const topic of knowledge) {
+  for (const topic of [...knowledge, ...uitgebreideOnderwerpen]) {
     for (const keyword of topic.keywords) {
       if (text.includes(keyword)) {
         suggestions = [
@@ -897,7 +844,7 @@ function sendMessage() {
 
   const followUp = getFollowUp(question);
 
-  if (followUp && answer !== getHelpAnswer()) {
+  if (followUp) {
     addMessage("jarvis", "Vervolgvraag: " + followUp);
   }
 
@@ -914,7 +861,7 @@ document
       sendMessage();
     }
   });
-</script>
 
+</script>
 </body>
 </html>
